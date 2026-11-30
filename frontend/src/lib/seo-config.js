@@ -13,7 +13,7 @@ export const SITE = {
     sales: 'sales@fixoraerp.com',
   },
   trialDays: 30,
-  startingPriceUSD: 29,
+  startingPriceUSD: 150,
   twitter: '@fixoraerp',
   ogImage: '/fixora-logo.png',
   locale: 'en_US',
