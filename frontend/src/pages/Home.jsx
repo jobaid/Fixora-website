@@ -68,9 +68,9 @@ export default function Home() {
                 ?
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed animate-fade-up [animation-delay:240ms]">
-                Manage your automotive repair business with a smarter, more connected platform.
-                Simplify daily operations, improve customer communication, and keep your shop
-                organized with FixoraERP.
+                FixoraERP is auto repair shop management software that helps you manage your
+                automotive repair business with a smarter, more connected platform. Simplify daily
+                operations, improve customer communication, and keep your shop organized.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 animate-fade-up [animation-delay:360ms]">
