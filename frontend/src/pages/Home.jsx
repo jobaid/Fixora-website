@@ -61,11 +61,10 @@ export default function Home() {
                 <Sparkles size={12} /> Built for independent auto repair shops
               </span>
               <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.05] animate-fade-up [animation-delay:120ms]">
-                Ready for a better way to{' '}
                 <span className="bg-gradient-to-r from-brand-500 via-brand-600 to-amber-500 bg-clip-text text-transparent">
-                  run your auto repair shop
-                </span>
-                ?
+                  Auto repair shop management software
+                </span>{' '}
+                for a better-run shop
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed animate-fade-up [animation-delay:240ms]">
                 FixoraERP is auto repair shop management software that helps you manage your
