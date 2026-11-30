@@ -20,6 +20,9 @@ import BlogIndex from './pages/blog/BlogIndex'
 import BestShopManagementSoftware from './pages/blog/BestShopManagementSoftware'
 import HowToChooseShopManagement from './pages/blog/HowToChooseShopManagement'
 import BenefitsCloudShopManagement from './pages/blog/BenefitsCloudShopManagement'
+import SoftwareVsSpreadsheets from './pages/blog/SoftwareVsSpreadsheets'
+import ShopSoftwareCost from './pages/blog/ShopSoftwareCost'
+import DigitalVehicleInspections from './pages/blog/DigitalVehicleInspections'
 import { trackPageView } from './lib/analytics'
 
 export default function App() {
@@ -61,6 +64,9 @@ export default function App() {
           <Route path="/blog/best-shop-management-software-for-small-business" element={<BestShopManagementSoftware />} />
           <Route path="/blog/how-to-choose-shop-management-software" element={<HowToChooseShopManagement />} />
           <Route path="/blog/benefits-of-cloud-based-shop-management-software" element={<BenefitsCloudShopManagement />} />
+          <Route path="/blog/auto-repair-shop-management-software-vs-spreadsheets" element={<SoftwareVsSpreadsheets />} />
+          <Route path="/blog/how-much-does-auto-repair-shop-software-cost" element={<ShopSoftwareCost />} />
+          <Route path="/blog/digital-vehicle-inspections-guide" element={<DigitalVehicleInspections />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

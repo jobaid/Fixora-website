@@ -1,5 +1,5 @@
 import SEO from '../components/SEO'
-import { PAGES, breadcrumbJsonLd, orgJsonLd } from '../lib/seo-config'
+import { PAGES, breadcrumbJsonLd } from '../lib/seo-config'
 
 export default function About() {
   return (
@@ -9,13 +9,10 @@ export default function About() {
         description={PAGES.about.description}
         keywords={PAGES.about.keywords}
         path={PAGES.about.path}
-        jsonLd={[
-          orgJsonLd(),
-          breadcrumbJsonLd([
-            { name: 'Home', path: '/' },
-            { name: 'About', path: '/about' },
-          ]),
-        ]}
+        jsonLd={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ])}
       />
       <h1 className="text-4xl font-extrabold text-slate-900">About Fixora</h1>
       <div className="prose prose-slate mt-6 text-slate-700 leading-relaxed">

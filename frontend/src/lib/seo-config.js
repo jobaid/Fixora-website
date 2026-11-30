@@ -170,6 +170,30 @@ export const PAGES = {
     keywords:
       'cloud shop management software, cloud auto repair software, saas repair shop',
   },
+  blogVsSpreadsheets: {
+    path: '/blog/auto-repair-shop-management-software-vs-spreadsheets',
+    title: 'Auto Repair Shop Management Software vs. Spreadsheets: When to Switch',
+    description:
+      'Spreadsheets work until they don’t. How to tell when your repair shop has outgrown them, what auto repair shop management software replaces, and how to switch without losing a week.',
+    keywords:
+      'auto repair shop management software, shop management software vs spreadsheets, repair shop spreadsheet',
+  },
+  blogCost: {
+    path: '/blog/how-much-does-auto-repair-shop-software-cost',
+    title: 'How Much Does Auto Repair Shop Software Cost?',
+    description:
+      'What auto repair shop software really costs: pricing models, what’s included vs. extra, hidden fees to ask about, and how to work out the total cost for your shop.',
+    keywords:
+      'auto repair shop software cost, shop management software pricing, how much does shop software cost',
+  },
+  blogDvi: {
+    path: '/blog/digital-vehicle-inspections-guide',
+    title: 'Digital Vehicle Inspections (DVI): A Practical Guide for Auto Repair Shops',
+    description:
+      'How digital vehicle inspections work, what a good inspection template includes, the tech-to-customer workflow, photo tips, and common mistakes to avoid.',
+    keywords:
+      'digital vehicle inspection, DVI software, auto repair inspection checklist, vehicle inspection app',
+  },
 }
 
 // Routes included in sitemap.xml (keep in sync with backend/internal/api/seo.go).
@@ -188,6 +212,9 @@ export const SITEMAP_ROUTES = [
   { page: PAGES.blogBest, priority: 0.6, changefreq: 'monthly' },
   { page: PAGES.blogChoose, priority: 0.6, changefreq: 'monthly' },
   { page: PAGES.blogCloud, priority: 0.6, changefreq: 'monthly' },
+  { page: PAGES.blogVsSpreadsheets, priority: 0.6, changefreq: 'monthly' },
+  { page: PAGES.blogCost, priority: 0.6, changefreq: 'monthly' },
+  { page: PAGES.blogDvi, priority: 0.6, changefreq: 'monthly' },
   { page: PAGES.terms, priority: 0.2, changefreq: 'yearly' },
   { page: PAGES.privacy, priority: 0.2, changefreq: 'yearly' },
   { page: PAGES.paymentTerms, priority: 0.2, changefreq: 'yearly' },

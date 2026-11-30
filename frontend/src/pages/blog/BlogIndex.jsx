@@ -4,6 +4,21 @@ import { PAGES, breadcrumbJsonLd } from '../../lib/seo-config'
 
 const posts = [
   {
+    page: PAGES.blogVsSpreadsheets,
+    excerpt: 'How to tell when your shop has outgrown spreadsheets, what shop management software replaces, and how to switch without losing a week.',
+    published: '2026-11-29',
+  },
+  {
+    page: PAGES.blogCost,
+    excerpt: 'Pricing models, what’s included vs. extra, the hidden fees to ask about, and how to work out the real yearly cost for your shop.',
+    published: '2026-11-29',
+  },
+  {
+    page: PAGES.blogDvi,
+    excerpt: 'Inspection templates, the tech-to-customer workflow, photo tips, and the common mistakes that make customers stop trusting inspections.',
+    published: '2026-11-29',
+  },
+  {
     page: PAGES.blogBest,
     excerpt: 'What small-shop owners actually need from shop management software — and how to evaluate vendors without falling for feature-count theatre.',
     published: '2026-10-15',

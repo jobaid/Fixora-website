@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
-import { PAGES, orgJsonLd, webSiteJsonLd, softwareAppJsonLd } from '../lib/seo-config'
+import { PAGES, softwareAppJsonLd } from '../lib/seo-config'
 
 
 /* Reveal — fades + slides a child in when it scrolls into view. */
@@ -43,7 +43,7 @@ export default function Home() {
         description={PAGES.home.description}
         keywords={PAGES.home.keywords}
         path={PAGES.home.path}
-        jsonLd={[orgJsonLd(), webSiteJsonLd(), softwareAppJsonLd()]}
+        jsonLd={[softwareAppJsonLd()]}
       />
       <AnimStyles />
 

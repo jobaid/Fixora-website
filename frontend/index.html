@@ -16,7 +16,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/fixora-logo.png" />
     <link rel="shortcut icon" href="/fixora-logo.png" />
-    <link rel="canonical" href="https://www.fixoraerp.com/" />
 
     <title>Fixora — Shop Management Software for Auto Repair Shops</title>
     <meta name="description" content="Fixora is cloud-based shop management software for independent auto repair shops. Estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and real-time reporting in one platform. 30-day free trial." />
@@ -27,7 +26,6 @@
     <meta property="og:title" content="Fixora — Shop Management Software for Auto Repair Shops" />
     <meta property="og:description" content="Run estimates, repair orders, digital vehicle inspections, customer approvals, and online payments in one platform. 30-day free trial." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.fixoraerp.com/" />
     <meta property="og:site_name" content="Fixora" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://www.fixoraerp.com/fixora-logo.png" />
@@ -62,6 +60,34 @@
     <style>
       .seo-static-fallback { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
     </style>
+    <!-- Site-wide schema, in the raw HTML so crawlers see it without running JS.
+         Per-page canonical, title, description, and page schema are set by
+         src/components/SEO.jsx. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Fixora",
+        "legalName": "Web Services LLC",
+        "url": "https://www.fixoraerp.com",
+        "logo": "https://www.fixoraerp.com/fixora-logo.png",
+        "email": "info@fixoraerp.com",
+        "sameAs": ["https://www.facebook.com/Fixoraerp/"],
+        "contactPoint": [
+          { "@type": "ContactPoint", "contactType": "sales", "email": "sales@fixoraerp.com", "areaServed": "US", "availableLanguage": ["English"] },
+          { "@type": "ContactPoint", "contactType": "customer support", "email": "info@fixoraerp.com", "areaServed": "US", "availableLanguage": ["English"] }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Fixora",
+        "url": "https://www.fixoraerp.com",
+        "publisher": { "@type": "Organization", "name": "Web Services LLC" }
+      }
+    </script>
   </head>
   <body>
     <div id="root">
