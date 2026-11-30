@@ -63,15 +63,15 @@ export default function BestShopManagementSoftware() {
       </ol>
       <p>Any system that fights you in that sequence is going to fight you every day.</p>
 
-      <h2>Where Fixora ERP fits</h2>
-      <p>Fixora ERP is cloud-based shop management software for independent auto repair shops. One record flows from estimate to invoice. Digital inspections and online customer approvals are first-class. Technician mobile submit is included. Plans start at ${SITE.startingPriceUSD}/month and include a {SITE.trialDays}-day free trial &mdash; the real trial, not a sandbox.</p>
+      <h2>Where Fixora fits</h2>
+      <p>Fixora is cloud-based shop management software for independent auto repair shops. One record flows from estimate to invoice. Digital inspections and online customer approvals are first-class. Technician mobile submit is included. Plans start at ${SITE.startingPriceUSD}/month and include a {SITE.trialDays}-day free trial &mdash; the real trial, not a sandbox.</p>
       <p>You can <Link to="/contact?topic=demo" onClick={() => track.demoClick('blog_best_body')}>book a demo here</Link>, see <Link to="/features">everything the product covers</Link>, or check the <Link to="/pricing">pricing page</Link>.</p>
 
       <h2>FAQ</h2>
       <p><strong>What is the best shop management software for small businesses?</strong><br />
-        The honest answer: whichever one fits your existing workflow and lets you export your data when you want. For independent auto repair shops that want cloud access, digital inspections, and online customer approvals, Fixora ERP is designed around that exact workflow.</p>
+        The honest answer: whichever one fits your existing workflow and lets you export your data when you want. For independent auto repair shops that want cloud access, digital inspections, and online customer approvals, Fixora is designed around that exact workflow.</p>
       <p><strong>How much does shop management software cost?</strong><br />
-        For small shops, expect $100 to $300 per month at the entry tier, with jumps at higher tiers that unlock multi-location, more seats, or advanced reporting. Fixora ERP starts at ${SITE.startingPriceUSD}/month.</p>
+        For small shops, expect $100 to $300 per month at the entry tier, with jumps at higher tiers that unlock multi-location, more seats, or advanced reporting. Fixora starts at ${SITE.startingPriceUSD}/month.</p>
 
       <div className="not-prose mt-10 p-6 rounded-xl bg-brand-50 border border-brand-100 text-center">
         <p className="font-semibold text-slate-900">Ready to see {SITE.name} with your own data?</p>

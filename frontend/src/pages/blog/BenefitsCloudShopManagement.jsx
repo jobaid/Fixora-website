@@ -36,7 +36,7 @@ export default function BenefitsCloudShopManagement() {
       <h2>The practical benefits</h2>
       <ol>
         <li><strong>Access from anywhere.</strong> Front desk, bay, home, a customer&rsquo;s driveway &mdash; you see the same current record. A technician can fill a digital inspection from a phone and submit it straight into the shop UI.</li>
-        <li><strong>Automatic backups.</strong> Your data is not held hostage by a dying shop PC. Most cloud vendors run multiple backups per week; some (including Fixora ERP) let you take manual snapshots and restore from any point.</li>
+        <li><strong>Automatic backups.</strong> Your data is not held hostage by a dying shop PC. Most cloud vendors run multiple backups per week; some (including Fixora) let you take manual snapshots and restore from any point.</li>
         <li><strong>No install, no updates to run.</strong> New features and security fixes ship to everyone at once. There is no &ldquo;the office PC is still on v2.1&rdquo; problem.</li>
         <li><strong>Customer self-service.</strong> Because the record lives on a server, a customer can view their estimate or approve inspection items from a link in their email. That is impossible with a strictly desktop tool.</li>
         <li><strong>Security.</strong> Reputable cloud vendors handle TLS, password hashing (Argon2id or bcrypt), encryption at rest, and audit logging on your behalf. A local shop PC running an outdated OS is a far larger risk than a well-run cloud environment.</li>
@@ -53,7 +53,7 @@ export default function BenefitsCloudShopManagement() {
       <h2>When on-premise still makes sense</h2>
       <p>For most independent auto repair shops: almost never. The main case is if you genuinely have no reliable internet or you operate in a contractual environment that mandates on-premise storage. Those shops exist, but they are the exception.</p>
 
-      <h2>How Fixora ERP handles the cloud trade-offs</h2>
+      <h2>How Fixora handles the cloud trade-offs</h2>
       <ul>
         <li>Weekly automated backups plus one-click manual snapshots &mdash; restore from any point.</li>
         <li>Argon2id password hashing. AES-GCM for secrets at rest. TLS in transit.</li>

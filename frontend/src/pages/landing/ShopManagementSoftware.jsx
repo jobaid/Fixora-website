@@ -6,7 +6,7 @@ import { track } from '../../lib/analytics'
 
 const faqs = [
   { q: 'What is shop management software?', a: 'Shop management software is a single system that replaces the stack of paper, spreadsheets, and standalone apps most shops use. It handles customers, vehicles, estimates, repair orders, inspections, authorizations, payments, and reporting in one place so the same record flows cleanly from phone call to paid invoice.' },
-  { q: 'Is Fixora ERP cloud-based?',        a: 'Yes. Fixora ERP is cloud-based — you sign in from any browser or phone. Nothing is installed on a shop computer. Weekly automated backups and one-click manual snapshots keep your data recoverable.' },
+  { q: 'Is Fixora cloud-based?',        a: 'Yes. Fixora is cloud-based — you sign in from any browser or phone. Nothing is installed on a shop computer. Weekly automated backups and one-click manual snapshots keep your data recoverable.' },
   { q: 'How much does it cost?',             a: 'Plans start at $150 per month with a 30-day free trial. Monthly or annual billing; annual plans save about 20%. See the Pricing page for a full feature breakdown per plan.' },
   { q: 'Can I try it before I pay?',          a: 'Yes. The 30-day free trial includes full access — no credit card is required to start. If it does not fit your shop, you simply do not subscribe.' },
 ]
@@ -33,7 +33,7 @@ export default function ShopManagementSoftware() {
         <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-700 border border-brand-100">Shop management software</span>
         <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Shop management software built for independent auto repair shops</h1>
         <p className="mt-5 text-lg text-slate-600 max-w-3xl">
-          Fixora ERP is cloud-based <strong>shop management software</strong> that replaces paper estimates, spreadsheet trackers, and separate payment and inspection tools. Run estimates, repair orders, digital vehicle inspections, customer approvals, and payments from one connected system you access from any browser or phone.
+          Fixora is cloud-based <strong>shop management software</strong> that replaces paper estimates, spreadsheet trackers, and separate payment and inspection tools. Run estimates, repair orders, digital vehicle inspections, customer approvals, and payments from one connected system you access from any browser or phone.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/contact?topic=demo" onClick={() => track.demoClick('lp_shopmgmt_hero')} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-brand-500 to-brand-700 text-white font-semibold hover:brightness-110">
@@ -54,7 +54,7 @@ export default function ShopManagementSoftware() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <h2 className="text-3xl font-bold text-slate-900">What the software covers</h2>
           <p className="mt-3 text-slate-600 max-w-3xl">
-            Everything in Fixora ERP is built around the same underlying record, so the estimate you quote on Monday is the repair order the technician works on Tuesday and the invoice you send Wednesday — no retyping, no re-pricing, no lost context.
+            Everything in Fixora is built around the same underlying record, so the estimate you quote on Monday is the repair order the technician works on Tuesday and the invoice you send Wednesday — no retyping, no re-pricing, no lost context.
           </p>
           <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[

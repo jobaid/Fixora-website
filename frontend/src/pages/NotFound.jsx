@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 py-24 text-center">
       <SEO
-        title="Page not found — Fixora ERP"
+        title="Page not found — Fixora"
         description="This page could not be found."
         path="/404"
         noindex

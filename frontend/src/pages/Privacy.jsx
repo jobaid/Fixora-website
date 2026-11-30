@@ -17,7 +17,7 @@ export default function Privacy() {
       />
       <LegalPage
         title="Privacy Policy"
-        kicker="Legal · Fixora ERP"
+        kicker="Legal · Fixora"
         effectiveDate="October 23, 2026"
         lastModified="October 23, 2026"
         content={privacyPolicyMarkdown}

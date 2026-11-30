@@ -2,11 +2,11 @@
 // Edit here; every SEO component, sitemap entry, and structured-data block reads from this.
 
 export const SITE = {
-  name: 'Fixora ERP',
+  name: 'Fixora',
   legalName: 'Web Services LLC',
   url: 'https://www.fixoraerp.com',
   description:
-    'Fixora ERP is modern shop management software for independent auto repair shops. Estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and real-time reporting in one connected platform.',
+    'Fixora is modern shop management software for independent auto repair shops. Estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and real-time reporting in one connected platform.',
   tagline: 'Modern shop management software for auto repair shops',
   emails: {
     general: 'info@fixoraerp.com',
@@ -36,23 +36,23 @@ export const LOGIN_URL = SIGNIN_URL
 export const PAGES = {
   home: {
     path: '/',
-    title: 'Fixora ERP — Shop Management Software for Auto Repair Shops',
+    title: 'Fixora — Shop Management Software for Auto Repair Shops',
     description:
-      'Fixora ERP is cloud-based shop management software built for independent auto repair shops. Run estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and shop reporting from one dashboard. 30-day free trial, no credit card required.',
+      'Fixora is cloud-based shop management software built for independent auto repair shops. Run estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and shop reporting from one dashboard. 30-day free trial, no credit card required.',
     keywords:
       'shop management software, auto repair shop software, repair shop management system, cloud shop management, digital vehicle inspection, repair order software',
   },
   switchToFixora: {
     path: '/lp/switch-to-fixoraerp',
-    title: 'Switch to Fixora ERP — Migrate Your Auto Repair Shop Software',
+    title: 'Switch to Fixora — Migrate Your Auto Repair Shop Software',
     description:
-      'Switching to Fixora ERP from another shop management tool? Import your customers and vehicles, keep your invoice history, and go live in a single afternoon. 30-day free trial, no credit card required.',
+      'Switching to Fixora from another shop management tool? Import your customers and vehicles, keep your invoice history, and go live in a single afternoon. 30-day free trial, no credit card required.',
     keywords:
       'switch to fixora, migrate shop management software, change auto repair software, fixora migration, fixora onboarding',
   },
   features: {
     path: '/features',
-    title: 'Features — Fixora ERP Shop Management Software',
+    title: 'Features — Fixora Shop Management Software',
     description:
       'Every feature your auto repair shop needs: estimates, repair orders, digital vehicle inspections, technician mobile submit, customer approvals, online payments, reports, and secure tenant isolation. 30-day free trial.',
     keywords:
@@ -60,65 +60,65 @@ export const PAGES = {
   },
   pricing: {
     path: '/pricing',
-    title: 'Pricing — Fixora ERP Shop Management Software',
+    title: 'Pricing — Fixora Shop Management Software',
     description:
-      'Straightforward pricing for Fixora ERP shop management software. Monthly or annual billing on every plan with a 30-day free trial. Cancel any time. No credit card required to start.',
+      'Straightforward pricing for Fixora shop management software. Monthly or annual billing on every plan with a 30-day free trial. Cancel any time. No credit card required to start.',
     keywords:
       'shop management software pricing, auto repair software cost, fixora pricing, repair shop software cost',
   },
   about: {
     path: '/about',
-    title: 'About Fixora ERP — Built by Web Services LLC',
+    title: 'About Fixora — Built by Web Services LLC',
     description:
-      'Fixora ERP is built by Web Services LLC to give independent auto repair shops modern, affordable shop management software that scales from a one-bay operation to a multi-location group.',
+      'Fixora is built by Web Services LLC to give independent auto repair shops modern, affordable shop management software that scales from a one-bay operation to a multi-location group.',
     keywords: 'about fixora, web services llc, auto repair software company',
   },
   contact: {
     path: '/contact',
-    title: 'Contact Fixora ERP — Sales, Demo, and Support',
+    title: 'Contact Fixora — Sales, Demo, and Support',
     description:
-      'Get in touch with Fixora ERP. Request a product demo, ask about pricing, or get support. Sales: sales@fixoraerp.com. General: info@fixoraerp.com. Response within one business day.',
+      'Get in touch with Fixora. Request a product demo, ask about pricing, or get support. Sales: sales@fixoraerp.com. General: info@fixoraerp.com. Response within one business day.',
     keywords: 'fixora contact, request demo, auto repair software demo',
   },
   faq: {
     path: '/faq',
-    title: 'FAQ — Fixora ERP Shop Management Software',
+    title: 'FAQ — Fixora Shop Management Software',
     description:
-      'Answers to the most common questions about Fixora ERP: free trial, billing, cancellation, data isolation, technician mobile access, customer approvals, backups, and more.',
+      'Answers to the most common questions about Fixora: free trial, billing, cancellation, data isolation, technician mobile access, customer approvals, backups, and more.',
     keywords: 'fixora faq, shop management software questions, auto repair software faq',
   },
   terms: {
     path: '/terms',
-    title: 'Terms of Service — Fixora ERP',
-    description: 'Terms of Service governing use of Fixora ERP shop management software.',
+    title: 'Terms of Service — Fixora',
+    description: 'Terms of Service governing use of Fixora shop management software.',
     keywords: 'fixora terms of service',
   },
   privacy: {
     path: '/privacy',
-    title: 'Privacy Policy — Fixora ERP',
+    title: 'Privacy Policy — Fixora',
     description:
-      'How Fixora ERP collects, uses, and protects personal and shop data. Operated by Web Services LLC.',
+      'How Fixora collects, uses, and protects personal and shop data. Operated by Web Services LLC.',
     keywords: 'fixora privacy policy, data protection',
   },
   paymentTerms: {
     path: '/payment-terms',
-    title: 'Payment Terms — Fixora ERP',
-    description: 'Payment terms for Fixora ERP subscriptions, billing cycles, and refunds.',
+    title: 'Payment Terms — Fixora',
+    description: 'Payment terms for Fixora subscriptions, billing cycles, and refunds.',
     keywords: 'fixora payment terms, saas billing terms',
   },
   thankYou: {
     path: '/thank-you',
-    title: 'Thank You — Fixora ERP',
-    description: 'Thanks for reaching out to Fixora ERP. We will respond within one business day.',
+    title: 'Thank You — Fixora',
+    description: 'Thanks for reaching out to Fixora. We will respond within one business day.',
     keywords: '',
     noindex: true,
   },
   // SEO landing pages
   shopMgmt: {
     path: '/shop-management-software',
-    title: 'Shop Management Software — Fixora ERP for Auto Repair Shops',
+    title: 'Shop Management Software — Fixora for Auto Repair Shops',
     description:
-      'Fixora ERP is cloud-based shop management software for auto repair shops. Replace paper, spreadsheets, and legacy tools with one connected system for estimates, repair orders, inspections, and invoicing. Start a 30-day free trial.',
+      'Fixora is cloud-based shop management software for auto repair shops. Replace paper, spreadsheets, and legacy tools with one connected system for estimates, repair orders, inspections, and invoicing. Start a 30-day free trial.',
     keywords:
       'shop management software, cloud shop management, auto repair shop management, repair order software',
   },
@@ -134,14 +134,14 @@ export const PAGES = {
     path: '/auto-repair-shop-software',
     title: 'Auto Repair Shop Software — Estimates, ROs, Inspections',
     description:
-      'Fixora ERP is auto repair shop software that handles estimates, repair orders, digital vehicle inspections, customer approvals, and online payments. Built for independent shops that want to replace paper and disjointed tools.',
+      'Fixora is auto repair shop software that handles estimates, repair orders, digital vehicle inspections, customer approvals, and online payments. Built for independent shops that want to replace paper and disjointed tools.',
     keywords:
       'auto repair shop software, DVI, repair order management, mechanic shop software, automotive shop management',
   },
   // Blog
   blogIndex: {
     path: '/blog',
-    title: 'Blog — Fixora ERP',
+    title: 'Blog — Fixora',
     description:
       'Practical guides for auto repair shop owners: choosing shop management software, inventory tips, cloud vs on-premise, and how to improve daily shop operations.',
     keywords: 'auto repair blog, shop management guide',
@@ -204,6 +204,7 @@ export function orgJsonLd() {
     logo: `${SITE.url}/fixora-logo.png`,
     description: SITE.description,
     email: SITE.emails.general,
+    sameAs: ['https://www.facebook.com/Fixoraerp/'],
     contactPoint: [
       {
         '@type': 'ContactPoint',

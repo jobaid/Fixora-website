@@ -101,7 +101,7 @@ export default function Features() {
             { k: '12+',   v: 'Core features',       Icon: Zap,         tint: 'from-amber-500 to-orange-500' },
             { k: '< 5m',  v: 'Setup time',          Icon: Wrench,      tint: 'from-sky-500 to-blue-600' },
             { k: '99.9%', v: 'Uptime target',       Icon: ShieldCheck, tint: 'from-emerald-500 to-teal-600' },
-            { k: '7 days', v: 'Free trial, no card', Icon: CheckCircle2, tint: 'from-amber-500 to-brand-600' },
+            { k: '30 days', v: 'Free trial, no card', Icon: CheckCircle2, tint: 'from-amber-500 to-brand-600' },
           ].map((s) => (
             <div key={s.v} className="relative flex items-center gap-3 p-4 bg-white/80 backdrop-blur rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
               <span className={`w-11 h-11 rounded-xl bg-gradient-to-br ${s.tint} text-white grid place-items-center shadow`}>

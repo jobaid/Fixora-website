@@ -14,9 +14,9 @@ export default function Contact() {
   const initialTopic = VALID_TOPICS.includes(searchParams.get('topic')) ? searchParams.get('topic') : 'sales'
   const planHint = searchParams.get('plan')
   const initialMessage = initialTopic === 'demo' && planHint
-    ? `I would like a demo of Fixora ERP (interested in the ${planHint} plan).`
+    ? `I would like a demo of Fixora (interested in the ${planHint} plan).`
     : initialTopic === 'demo'
-      ? 'I would like to schedule a demo of Fixora ERP.'
+      ? 'I would like to schedule a demo of Fixora.'
       : ''
 
   const [form, setForm] = useState({
@@ -52,7 +52,7 @@ export default function Contact() {
         ])}
       />
       <h1 className="text-4xl font-extrabold text-slate-900">
-        {initialTopic === 'demo' ? 'Book a Fixora ERP demo' : 'Get in touch'}
+        {initialTopic === 'demo' ? 'Book a Fixora demo' : 'Get in touch'}
       </h1>
       <p className="mt-3 text-slate-600">
         {initialTopic === 'demo'

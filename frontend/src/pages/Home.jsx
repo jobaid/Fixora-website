@@ -67,7 +67,7 @@ export default function Home() {
                 for a better-run shop
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed animate-fade-up [animation-delay:240ms]">
-                FixoraERP is auto repair shop management software that helps you manage your
+                Fixora is auto repair shop management software that helps you manage your
                 automotive repair business with a smarter, more connected platform. Simplify daily
                 operations, improve customer communication, and keep your shop organized.
               </p>
@@ -106,7 +106,7 @@ export default function Home() {
               <RefreshCw size={12} /> Migration Made Simple
             </div>
             <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              Switch to FixoraERP with{' '}
+              Switch to Fixora with{' '}
               <span className="bg-gradient-to-r from-brand-500 to-amber-500 bg-clip-text text-transparent">confidence</span>.
             </h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
@@ -193,11 +193,11 @@ export default function Home() {
                   30-Day Free Trial
                 </div>
                 <h3 className="mt-4 text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  Try FixoraERP for{' '}
+                  Try Fixora for{' '}
                   <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-amber-200 bg-clip-text text-transparent">30 days</span>.
                 </h3>
                 <p className="mt-3 text-slate-300 leading-relaxed">
-                  Explore FixoraERP and experience how it can help manage your automotive
+                  Explore Fixora and experience how it can help manage your automotive
                   repair business.
                 </p>
                 <p className="mt-3 text-xs text-slate-400">
@@ -228,14 +228,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── Why Choose FixoraERP ───────────── */}
+      {/* ───────────── Why Choose Fixora ───────────── */}
       <section id="why" className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-50 border-y border-slate-200 scroll-mt-24">
         <div aria-hidden className="absolute inset-x-0 top-0 h-full -z-10 opacity-[0.3]"
           style={{ backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
           <div className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold uppercase tracking-widest rounded-full bg-amber-50 text-amber-700 border border-amber-100">
-              <Sparkles size={12} /> Why Choose FixoraERP
+              <Sparkles size={12} /> Why Choose Fixora
             </div>
             <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
               Everything your shop runs on, in{' '}
@@ -284,7 +284,7 @@ export default function Home() {
             shop.
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
-            A straightforward path from today's workflow to FixoraERP.
+            A straightforward path from today's workflow to Fixora.
           </p>
         </div>
 
@@ -399,7 +399,7 @@ export default function Home() {
               ?
             </h2>
             <p className="mt-5 text-slate-300 max-w-2xl mx-auto text-lg">
-              Take the next step toward a more organized and efficient repair shop with FixoraERP.
+              Take the next step toward a more organized and efficient repair shop with Fixora.
             </p>
             <div className="mt-10 flex justify-center">
               <Link to="/contact?topic=demo"
@@ -742,7 +742,7 @@ const pricingHighlights = [
     tint: 'from-brand-500 to-brand-700',
     big: '$150/mo',
     title: 'Starting Price',
-    body: 'Get started with FixoraERP with plans starting at just $150 per month.',
+    body: 'Get started with Fixora with plans starting at just $150 per month.',
   },
   {
     Icon: InfinityIcon,
@@ -781,7 +781,7 @@ const switchSteps = [
     Icon: Rocket,
     tint: 'from-brand-500 to-brand-700',
     title: 'Get Started',
-    body: 'Contact FixoraERP and begin the onboarding process. We walk you through what to expect and how to prepare your shop.',
+    body: 'Contact Fixora and begin the onboarding process. We walk you through what to expect and how to prepare your shop.',
   },
   {
     Icon: Database,
@@ -792,23 +792,23 @@ const switchSteps = [
   {
     Icon: Car,
     tint: 'from-emerald-500 to-teal-600',
-    title: 'Start Using FixoraERP',
-    body: 'Get familiar with the platform and manage your shop operations — estimates, ROs, inspections, invoices — through FixoraERP.',
+    title: 'Start Using Fixora',
+    body: 'Get familiar with the platform and manage your shop operations — estimates, ROs, inspections, invoices — through Fixora.',
   },
 ]
 
 const faqs = [
   {
-    q: 'What is FixoraERP?',
-    a: 'FixoraERP is automotive repair shop management software designed to help repair businesses organize estimates, repair orders, invoices, inspections, customer communication, and other daily operations.',
+    q: 'What is Fixora?',
+    a: 'Fixora is automotive repair shop management software designed to help repair businesses organize estimates, repair orders, invoices, inspections, customer communication, and other daily operations.',
   },
   {
-    q: 'How much does FixoraERP cost?',
+    q: 'How much does Fixora cost?',
     a: 'Plans start at $150 per month. Additional advanced features may be available as optional paid add-ons. See the Pricing page for full details.',
   },
   {
     q: 'Are there any hidden fees?',
-    a: 'FixoraERP aims to provide transparent pricing. Review the selected subscription plan and any optional add-ons before purchasing so you know exactly what you are paying for.',
+    a: 'Fixora aims to provide transparent pricing. Review the selected subscription plan and any optional add-ons before purchasing so you know exactly what you are paying for.',
   },
   {
     q: 'Can I add multiple employees?',
@@ -816,22 +816,22 @@ const faqs = [
   },
   {
     q: 'Do I need to sign a long-term contract?',
-    a: 'No. FixoraERP subscriptions are month-to-month. You can cancel from inside Settings at any time, and your subscription will end at the close of the current billing period.',
+    a: 'No. Fixora subscriptions are month-to-month. You can cancel from inside Settings at any time, and your subscription will end at the close of the current billing period.',
   },
   {
     q: 'Can I migrate my existing shop data?',
     a: "Yes — we help you plan the move from your current system. Reach out through the Contact form and tell us what you're using today, and we'll walk through what data can be brought over.",
   },
   {
-    q: 'Does FixoraERP offer additional features?',
+    q: 'Does Fixora offer additional features?',
     a: 'Yes. Certain advanced capabilities may be available as optional add-ons. Contact the team for details about availability and pricing for your shop.',
   },
   {
     q: 'How can I get started?',
-    a: 'Use the Book a Demo button below and we will walk you through FixoraERP and the onboarding process. You can also contact us if you have questions about plans, migration, or add-ons.',
+    a: 'Use the Book a Demo button below and we will walk you through Fixora and the onboarding process. You can also contact us if you have questions about plans, migration, or add-ons.',
   },
   {
-    q: 'How can I contact FixoraERP?',
+    q: 'How can I contact Fixora?',
     a: 'Use the Contact Us form on this page to send a message. We respond within one business day.',
   },
 ]

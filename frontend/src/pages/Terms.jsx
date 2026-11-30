@@ -17,7 +17,7 @@ export default function Terms() {
       />
       <LegalPage
         title="Terms of Service — Product & Website"
-        kicker="Legal · Fixora ERP"
+        kicker="Legal · Fixora"
         effectiveDate="October 23, 2026"
         lastModified="October 23, 2026"
         content={termsOfServiceMarkdown}

@@ -5,7 +5,7 @@ import { PAGES, SITE, breadcrumbJsonLd, softwareAppJsonLd, faqPageJsonLd } from 
 import { track } from '../../lib/analytics'
 
 const faqs = [
-  { q: 'Is Fixora ERP suited for a one-person or one-bay shop?',    a: 'Yes. Fixora ERP is designed for independent shops that want modern tools without an enterprise price tag. The smallest plans do not charge per seat for your core workflow.' },
+  { q: 'Is Fixora suited for a one-person or one-bay shop?',    a: 'Yes. Fixora is designed for independent shops that want modern tools without an enterprise price tag. The smallest plans do not charge per seat for your core workflow.' },
   { q: 'What does it cost to start?',                                a: 'Plans start at $150 per month, with a 30-day free trial on every plan. No setup fees. No mandatory onboarding package. You can cancel in Settings any time and your data is yours to export.' },
   { q: 'How long does setup take?',                                   a: 'Most small shops are live in a single afternoon. You add your shop profile, taxes, labor rate, and a few templates. Customers and vehicles can be imported from a spreadsheet or added as you go.' },
   { q: 'Can I keep my current email account?',                        a: 'Yes. Connect your existing Gmail, Outlook, or SMTP provider so share links, authorization requests, and receipts come from your shop’s email address.' },
@@ -33,7 +33,7 @@ export default function SmallBusinessShopManagement() {
         <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-700 border border-brand-100">Small business shop management software</span>
         <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Shop management software for small-business auto repair shops</h1>
         <p className="mt-5 text-lg text-slate-600 max-w-3xl">
-          Independent and small-business auto repair shops don’t need enterprise software to run well. Fixora ERP gives you a modern cloud-based shop management system at a price a one- to five-bay shop can afford. Plans start at ${SITE.startingPriceUSD}/month and include a {SITE.trialDays}-day free trial.
+          Independent and small-business auto repair shops don’t need enterprise software to run well. Fixora gives you a modern cloud-based shop management system at a price a one- to five-bay shop can afford. Plans start at ${SITE.startingPriceUSD}/month and include a {SITE.trialDays}-day free trial.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/contact?topic=demo" onClick={() => track.demoClick('lp_smallbiz_hero')} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-brand-500 to-brand-700 text-white font-semibold hover:brightness-110">

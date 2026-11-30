@@ -5,7 +5,7 @@ import { PAGES, SITE, breadcrumbJsonLd, softwareAppJsonLd, faqPageJsonLd } from 
 import { track } from '../../lib/analytics'
 
 const faqs = [
-  { q: 'Is Fixora ERP designed specifically for auto repair shops?', a: 'Yes. Fixora ERP is purpose-built for independent auto repair shops: estimates, repair orders, VIN-level vehicle history, digital vehicle inspections with photo capture, technician mobile submit, and customer online authorization.' },
+  { q: 'Is Fixora designed specifically for auto repair shops?', a: 'Yes. Fixora is purpose-built for independent auto repair shops: estimates, repair orders, VIN-level vehicle history, digital vehicle inspections with photo capture, technician mobile submit, and customer online authorization.' },
   { q: 'Does it handle digital vehicle inspections (DVIs)?',          a: 'Yes. Build your own DVI templates with pass / fail / service-soon states, photo per item, and notes. Share the inspection with the customer via a secure link; they can approve items individually and the approved items roll onto the repair order automatically.' },
   { q: 'Can technicians submit work from their phones?',               a: 'Yes. You mint a secure, scoped link for a technician. They open it on any phone and fill inspection items with photos. The submission lands directly in the shop UI. Pricing is never exposed to them.' },
   { q: 'How are customer approvals handled?',                          a: 'You send a share link; the customer reviews each line item and chooses approve, decline, or request changes. Reminder emails are sent automatically. Approved items land on the repair order with an audit trail.' },
@@ -33,7 +33,7 @@ export default function AutoRepairShopSoftware() {
         <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-700 border border-brand-100">Auto repair shop software</span>
         <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Auto repair shop software: estimates, repair orders, inspections, payments</h1>
         <p className="mt-5 text-lg text-slate-600 max-w-3xl">
-          Fixora ERP is auto repair shop software built around the actual workflow of an independent shop — from the first phone call through the paid invoice. Estimates convert to repair orders. Digital inspections become customer approvals. Approvals roll onto the invoice. Nothing is retyped and nothing is lost between apps.
+          Fixora is auto repair shop software built around the actual workflow of an independent shop — from the first phone call through the paid invoice. Estimates convert to repair orders. Digital inspections become customer approvals. Approvals roll onto the invoice. Nothing is retyped and nothing is lost between apps.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/contact?topic=demo" onClick={() => track.demoClick('lp_autorepair_hero')} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-brand-500 to-brand-700 text-white font-semibold hover:brightness-110">

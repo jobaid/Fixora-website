@@ -3,37 +3,37 @@
   <!-- Core Pages -->
   <url>
     <loc>https://www.fixoraerp.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/features</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/pricing</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/contact</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/about</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/faq</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -41,46 +41,51 @@
   <!-- Commercial SEO & Landing Pages -->
   <url>
     <loc>https://www.fixoraerp.com/auto-repair-shop-software</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/shop-management-software</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/small-business-shop-management-software</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-  <!-- Remove /lp/switch-to-fixoraerp if it is only for paid ads -->
   <url>
     <loc>https://www.fixoraerp.com/lp/switch-to-fixoraerp</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Blog Posts -->
   <url>
+    <loc>https://www.fixoraerp.com/blog</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.fixoraerp.com/blog/best-shop-management-software-for-small-business</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/blog/benefits-of-cloud-based-shop-management-software</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/blog/how-to-choose-shop-management-software</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -88,19 +93,19 @@
   <!-- Legal Pages -->
   <url>
     <loc>https://www.fixoraerp.com/terms</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/privacy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.fixoraerp.com/payment-terms</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

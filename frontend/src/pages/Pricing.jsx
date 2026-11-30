@@ -148,7 +148,7 @@ export default function Pricing() {
             </span>
           </h1>
           <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-            Full feature access during your <strong className="text-slate-900">30-days free trial</strong>.
+            Full feature access during your <strong className="text-slate-900">30-day free trial</strong>.
             Your card will be charged after the trial ends. Cancel any time, right from Settings.
           </p>
 
@@ -288,7 +288,7 @@ export default function Pricing() {
                 {[
                   { icon: ShieldCheck, title: 'Bank-grade security', body: 'AES-GCM at rest. TLS everywhere.' },
                   { icon: Zap,         title: 'Setup in minutes',   body: 'No installs. No training needed.' },
-                  { icon: CreditCard,  title: 'Charged after trial', body: 'Card charges when the 7 days end — cancel any time before.' },
+                  { icon: CreditCard,  title: 'Charged after trial', body: 'Card charges when the 30 days end — cancel any time before.' },
                   { icon: HelpCircle,  title: 'Cancel any time',    body: 'From Settings → Billing.' },
                 ].map((item) => (
                   <div key={item.title} className="flex flex-col items-start gap-2 p-4 rounded-xl bg-white/60 backdrop-blur border border-slate-200/70 hover:border-slate-300 hover:shadow-sm transition">
@@ -310,7 +310,7 @@ export default function Pricing() {
               </div>
               <div className="space-y-3">
                 {[
-                  { q: 'When will my card be charged?', a: 'Your card is charged once the 7-day free trial ends. Cancel any time before then from Settings → Billing and you won\'t be charged.' },
+                  { q: 'When will my card be charged?', a: 'Your card is charged once the 30-day free trial ends. Cancel any time before then from Settings → Billing and you won\'t be charged.' },
                   { q: 'Can I switch plans later?',                   a: 'Yes. Upgrade or downgrade at any time from Settings → Billing. We prorate the difference automatically.' },
                   { q: 'What payment methods do you accept?',          a: 'All major cards via Stripe. Enterprise customers can request ACH or invoicing.' },
                 ].map((item) => (

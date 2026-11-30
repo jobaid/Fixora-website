@@ -17,7 +17,7 @@ export default function PaymentTerms() {
       />
       <LegalPage
         title="Payment Processing Terms of Service"
-        kicker="Legal · Fixora ERP"
+        kicker="Legal · Fixora"
         effectiveDate="October 23, 2026"
         lastModified="October 23, 2026"
         content={paymentTermsMarkdown}

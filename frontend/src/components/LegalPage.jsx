@@ -54,7 +54,7 @@ export default function LegalPage({ title, kicker, content, effectiveDate, lastM
 
         {/* Footer download / contact */}
         <div className="mt-8 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600 text-center">
-          Questions about this document? Contact <strong className="text-slate-900">Web Services LLC DBA Fixora ERP</strong>
+          Questions about this document? Contact <strong className="text-slate-900">Web Services LLC DBA Fixora</strong>
           <br />
           2709 N Hayden Island Dr, STE 520328, Portland, Oregon, 97217, USA · <span className="font-mono">+1-762-233-3344</span>
         </div>
