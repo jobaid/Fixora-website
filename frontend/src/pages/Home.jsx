@@ -228,6 +228,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────────── Payments powered by Stripe ───────────── */}
+      <section id="payments" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 scroll-mt-24">
+        <div className="rounded-3xl border border-slate-200 bg-white shadow-sm p-8 sm:p-10 grid md:grid-cols-5 gap-8 items-center">
+          <div className="md:col-span-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+              <CreditCard size={12} aria-hidden="true" /> Payment gateway
+            </span>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+              Payments powered by{' '}
+              <a href="https://stripe.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-700">
+                Stripe
+              </a>
+            </h2>
+            <p className="mt-3 text-slate-600 leading-relaxed">
+              Fixora uses Stripe, one of the world&rsquo;s leading payment platforms, so your customers can pay
+              their invoices online quickly and securely.
+            </p>
+          </div>
+          <ul className="md:col-span-3 grid sm:grid-cols-2 gap-4">
+            {[
+              { Icon: Send,        title: 'Online invoice payments', body: 'Send a Stripe Checkout link and let customers pay from their phone or computer.' },
+              { Icon: Receipt,     title: 'Posts to the invoice',    body: 'Each payment is recorded on the invoice automatically, and a receipt is emailed to the customer.' },
+              { Icon: ShieldCheck, title: 'Card data stays with Stripe', body: 'Stripe processes the card details, so Fixora never stores your customers’ card numbers.' },
+              { Icon: CheckCircle2, title: 'Trusted security',       body: 'Stripe is certified as a PCI Level 1 Service Provider, the highest level of payment-industry certification.' },
+            ].map(({ Icon, title, body }) => (
+              <li key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <Icon size={18} className="text-indigo-600" aria-hidden="true" />
+                <h3 className="mt-3 font-semibold text-slate-900">{title}</h3>
+                <p className="mt-1 text-sm text-slate-600 leading-relaxed">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ───────────── Why Choose Fixora ───────────── */}
       <section id="why" className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-50 border-y border-slate-200 scroll-mt-24">
         <div aria-hidden className="absolute inset-x-0 top-0 h-full -z-10 opacity-[0.3]"
