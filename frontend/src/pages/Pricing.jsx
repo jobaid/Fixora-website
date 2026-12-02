@@ -177,7 +177,7 @@ export default function Pricing() {
                       <div className={`mt-3 text-sm font-medium ${dark ? 'text-emerald-300' : 'text-emerald-700'}`}>{p.trialDays}-day free trial</div>
                     )}
 
-                    <Link to={`/contact?topic=demo&plan=${p.key}`}
+                    <Link to={`/contact?topic=demo&plan=${encodeURIComponent(p.name)}`}
                       className={`mt-6 inline-flex items-center justify-center w-full px-4 py-3 rounded-xl font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
                         ${dark ? 'bg-brand-500 text-white hover:bg-brand-600 focus-visible:outline-white' : 'bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline-brand-600'}`}>
                       Book a Demo
