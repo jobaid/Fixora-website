@@ -321,5 +321,5 @@ export function articleJsonLd({ page, published, modified, image }) {
   }
 }
 export function canonical(path) {
-  return `${SITE.url}${path === '/' ? '' : path}`
+  return `${SITE.url}${path}`
 }

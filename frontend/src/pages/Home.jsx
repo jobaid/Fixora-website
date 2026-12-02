@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight, ShieldCheck, ClipboardCheck, Users, Wrench,
@@ -12,13 +12,15 @@ import { PAGES, softwareAppJsonLd } from '../lib/seo-config'
 import { Panel, DashboardMock, ChatPanel, InvoicePanel, InspectionPanel, JobsPanel } from '../components/ProductPanels'
 
 export default function Home() {
+  // Same page serves / and the landing page; each gets its own canonical.
+  const page = useLocation().pathname === PAGES.switchToFixora.path ? PAGES.switchToFixora : PAGES.home
   return (
     <>
       <SEO
-        title={PAGES.home.title}
-        description={PAGES.home.description}
-        keywords={PAGES.home.keywords}
-        path={PAGES.home.path}
+        title={page.title}
+        description={page.description}
+        keywords={page.keywords}
+        path={page.path}
         jsonLd={[softwareAppJsonLd()]}
       />
 
