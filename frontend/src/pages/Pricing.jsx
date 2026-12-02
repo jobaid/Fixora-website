@@ -71,6 +71,7 @@ export default function Pricing() {
   const [loading, setLoading] = useState(true)
   const [err, setErr] = useState('')
   const [annual, setAnnual] = useState(false)
+  const [cmp, setCmp] = useState(0) // plan shown in the phone-size comparison
 
   useEffect(() => {
     // Served by the main Fixora app (same endpoint its signup page uses);
@@ -148,7 +149,7 @@ export default function Pricing() {
           )}
 
           {!loading && !err && (
-            <div className={`mt-14 grid gap-5 md:grid-cols-2 ${GRID_COLS[Math.min(plans.length, 4)] || 'lg:grid-cols-3'} items-stretch`}>
+            <div className={`mt-14 grid gap-5 sm:grid-cols-2 ${GRID_COLS[Math.min(plans.length, 4)] || 'lg:grid-cols-3'} items-stretch`}>
               {plans.map((p, i) => {
                 const dark = p.highlighted
                 const price = annual && p.annualPrice ? p.annualPrice / 12 : p.monthlyPrice
@@ -194,7 +195,7 @@ export default function Pricing() {
                         ))}
                       </ul>
                       {h.items.length > shown.length && (
-                        <a href="#compare" className={`mt-3 inline-block text-sm font-semibold ${dark ? 'text-brand-300 hover:text-brand-200' : 'text-brand-700 hover:text-brand-800'}`}>
+                        <a href="#compare" onClick={() => setCmp(i)} className={`mt-3 inline-block text-sm font-semibold ${dark ? 'text-brand-300 hover:text-brand-200' : 'text-brand-700 hover:text-brand-800'}`}>
                           + {h.items.length - shown.length} more in the comparison
                         </a>
                       )}
@@ -225,9 +226,50 @@ export default function Pricing() {
         <section id="compare" className="bg-[#f6f7f9] border-y border-slate-200 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Compare plans</h2>
-            <p className="mt-3 text-slate-600">Everything each plan includes, side by side.</p>
+            <p className="mt-3 text-slate-600">Everything each plan includes.</p>
 
-            <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            {/* Phones: pick a plan, see its full checklist (a 4-column table doesn't fit). */}
+            <div className="md:hidden mt-8">
+              <div role="group" aria-label="Choose a plan to compare" className="flex flex-wrap gap-2">
+                {plans.map((p, i) => (
+                  <button key={p.key} type="button" onClick={() => setCmp(i)} aria-pressed={cmp === i}
+                    className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600
+                      ${cmp === i ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-700'}`}>
+                    {p.name}
+                  </button>
+                ))}
+              </div>
+              {plans[cmp] && (
+                <div className="mt-4 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                  <div className="px-5 py-4 border-b border-slate-200 flex items-baseline justify-between gap-3">
+                    <span className="font-display font-bold text-lg text-slate-900">{plans[cmp].name}</span>
+                    <span className="text-sm text-slate-500 whitespace-nowrap">
+                      {money(annual && plans[cmp].annualPrice ? plans[cmp].annualPrice / 12 : plans[cmp].monthlyPrice)}/mo
+                    </span>
+                  </div>
+                  {groups.map(([g, fs]) => (
+                    <div key={g}>
+                      <h3 className="px-5 py-2.5 bg-slate-50 border-y border-slate-200 text-sm font-semibold text-slate-900">{g}</h3>
+                      <ul className="divide-y divide-slate-100">
+                        {fs.map((f) => {
+                          const has = plans[cmp].features.includes(f)
+                          return (
+                            <li key={f} className={`flex items-center gap-3 px-5 py-3 text-sm ${has ? 'text-slate-800' : 'text-slate-400'}`}>
+                              {has
+                                ? <Check size={18} className="shrink-0 text-brand-600" aria-hidden="true" />
+                                : <Minus size={16} className="shrink-0 text-slate-300" aria-hidden="true" />}
+                              <span>{label(f)}<span className="sr-only">{has ? ', included' : ', not included'}</span></span>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="hidden md:block mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
                   <tr className="border-b border-slate-200">
