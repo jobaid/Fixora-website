@@ -1,102 +1,70 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  Check, Loader2, ShieldCheck, Zap, CreditCard, HelpCircle, ArrowRight, Sparkles,
-  Rocket, Gauge, Building2, Wrench, Star, Clock, Users, Phone,
-  FileText, ClipboardCheck, Smartphone, MessageSquare, Mail, BarChart3,
-  Car, Package, Receipt, Lock, Headphones, Database, Globe, Cloud, Bell,
-  Calendar, UserCheck, Settings, Infinity, Palette, Truck, DollarSign, PieChart, Camera, QrCode,
-} from 'lucide-react'
+import { Check, Minus, Loader2, ChevronDown, CalendarCheck, CreditCard, Settings, ShieldCheck } from 'lucide-react'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
 import { PAGES, breadcrumbJsonLd } from '../lib/seo-config'
 
-
-// Visual identity per plan — picked by the plan key or name.
-const PLAN_THEMES = {
-  starter: {
-    icon: Rocket,
-    gradient: 'from-sky-500 to-blue-600',
-    soft: 'from-sky-50 to-blue-50',
-    ring: 'ring-sky-200',
-    accent: 'text-sky-600',
-    glow: 'shadow-sky-500/20',
-  },
-  professional: {
-    icon: Gauge,
-    gradient: 'from-brand-500 to-brand-700',
-    soft: 'from-amber-50 to-brand-50',
-    ring: 'ring-amber-200',
-    accent: 'text-amber-600',
-    glow: 'shadow-brand-500/30',
-  },
-  business: {
-    icon: Building2,
-    gradient: 'from-amber-500 to-orange-600',
-    soft: 'from-amber-50 to-orange-50',
-    ring: 'ring-amber-200',
-    accent: 'text-amber-600',
-    glow: 'shadow-amber-500/20',
-  },
-  default: {
-    icon: Wrench,
-    gradient: 'from-slate-600 to-slate-800',
-    soft: 'from-slate-50 to-white',
-    ring: 'ring-slate-200',
-    accent: 'text-slate-600',
-    glow: 'shadow-slate-500/20',
-  },
-}
-
-// Map a feature string to an attractive icon + color based on keywords.
-const FEATURE_RULES = [
-  { re: /\bestimate/i,                       icon: FileText,        tint: 'from-brand-500 to-brand-700' },
-  { re: /\brepair\s*order|workorder|\bro\b/i, icon: Wrench,          tint: 'from-amber-500 to-brand-600' },
-  { re: /\binspection|vehicle check/i,       icon: ClipboardCheck,  tint: 'from-emerald-500 to-teal-600' },
-  { re: /\bphoto|image|camera/i,             icon: Camera,          tint: 'from-pink-500 to-rose-600' },
-  { re: /\binvoice|receipt/i,                icon: Receipt,         tint: 'from-amber-500 to-orange-600' },
-  { re: /\bpayment|stripe|checkout|\bpay\b/i, icon: CreditCard,     tint: 'from-emerald-500 to-green-600' },
-  { re: /\brevenue|profit|margin|dollar|price/i, icon: DollarSign,  tint: 'from-emerald-600 to-teal-700' },
-  { re: /\breport|analytics|dashboard|chart/i, icon: BarChart3,     tint: 'from-amber-500 to-brand-600' },
-  { re: /\binsight|metric|kpi/i,             icon: PieChart,        tint: 'from-amber-400 to-brand-500' },
-  { re: /\bchat|message|sms|text/i,          icon: MessageSquare,   tint: 'from-sky-500 to-blue-600' },
-  { re: /\bemail|mail|notification/i,        icon: Mail,            tint: 'from-cyan-500 to-blue-600' },
-  { re: /\balert|reminder|notify/i,          icon: Bell,            tint: 'from-amber-500 to-yellow-600' },
-  { re: /\bmobile|phone|app|android|ios/i,   icon: Smartphone,      tint: 'from-amber-500 to-brand-500' },
-  { re: /\btechnician|tech\b|mechanic|staff|employee/i, icon: UserCheck, tint: 'from-blue-500 to-cyan-600' },
-  { re: /\bcustomer|client/i,                icon: Users,           tint: 'from-brand-500 to-brand-700' },
-  { re: /\bvehicle|\bcar\b|\bfleet\b/i,      icon: Car,             tint: 'from-slate-600 to-slate-800' },
-  { re: /\btow|delivery|pickup/i,            icon: Truck,           tint: 'from-orange-500 to-red-600' },
-  { re: /\bpart(s)?|inventory|stock|catalog/i, icon: Package,       tint: 'from-amber-500 to-orange-600' },
-  { re: /\bqr|barcode|scan/i,                icon: QrCode,          tint: 'from-slate-700 to-slate-900' },
-  { re: /\bsecurity|mfa|2fa|encrypt|argon|aes/i, icon: Lock,        tint: 'from-rose-500 to-red-600' },
-  { re: /\bisolation|tenant|company|data/i,  icon: Database,        tint: 'from-brand-600 to-brand-800' },
-  { re: /\bsupport|help|chat.*agent|priority/i, icon: Headphones,   tint: 'from-amber-400 to-brand-500' },
-  { re: /\bapi|integration|webhook/i,        icon: Globe,           tint: 'from-cyan-500 to-sky-600' },
-  { re: /\bcloud|backup|storage/i,           icon: Cloud,           tint: 'from-amber-400 to-brand-500' },
-  { re: /\bschedul|calendar|booking|appointment/i, icon: Calendar,  tint: 'from-rose-500 to-pink-600' },
-  { re: /\brole|permission|admin|access/i,   icon: Settings,        tint: 'from-slate-500 to-slate-700' },
-  { re: /\bunlimited|unlimit|infinit/i,      icon: Infinity,        tint: 'from-amber-500 to-brand-500' },
-  { re: /\bbrand|logo|white[- ]?label|custom/i, icon: Palette,      tint: 'from-pink-500 to-rose-600' },
-  { re: /\btrial|free|days?/i,               icon: Clock,           tint: 'from-emerald-500 to-teal-600' },
-  { re: /\bshield|protect|guard/i,           icon: ShieldCheck,     tint: 'from-emerald-500 to-green-600' },
-  { re: /\bfast|speed|instant|quick/i,       icon: Zap,             tint: 'from-amber-400 to-orange-500' },
+// Plain-English names for the feature keys stored on each plan in SaaS Admin → Plans.
+// Unknown keys (added later in Admin) still show up, title-cased, under "Other".
+const FEATURE_GROUPS = [
+  ['Shop management', {
+    dashboard: 'Dashboard', orders: 'Estimates & repair orders', invoices: 'Invoices',
+    customers: 'Customer records', vehicles: 'Vehicle records & history', settings: 'Shop settings',
+    notifications: 'Notifications', reopen_documents: 'Reopen closed documents', void_documents: 'Void documents',
+  }],
+  ['Inspections & approvals', {
+    inspections: 'Digital vehicle inspections', inspection_photos: 'Inspection photos',
+    technician_submit: 'Technician mobile submit', authorization: 'Online customer approvals',
+    share_link: 'Customer share links',
+  }],
+  ['Payments & communication', {
+    payments: 'Payment tracking', online_payments: 'Online payments with Stripe', deposit_payments: 'Deposits',
+    payment_receipts: 'Emailed payment receipts', chat: 'Customer chat', email_templates: 'Email templates',
+    customer_broadcast: 'Customer email broadcasts',
+  }],
+  ['Reports', {
+    reports: 'Reports', sales_reports: 'Sales reports', advanced_reports: 'Advanced reports',
+    parts_profit: 'Parts profit report', payments_report: 'Payments report', tax_report: 'Tax report',
+  }],
+  ['Repair information', {
+    repair_info: 'Repair information', diagnostics: 'Diagnostics', dtc: 'Trouble code (DTC) lookup',
+    wiring: 'Wiring diagrams', maintenance: 'Maintenance information', bulletins: 'Technical service bulletins',
+  }],
+  ['Security & admin', {
+    mfa: 'Two-factor sign-in', password_reset: 'Password reset', backup: 'Backup & restore',
+    audit_log: 'Audit log', integrations_hub: 'Integrations',
+  }],
 ]
-function iconFor(feature) {
-  const text = String(feature || '')
-  for (const r of FEATURE_RULES) if (r.re.test(text)) return r
-  return { icon: Sparkles, tint: 'from-slate-500 to-slate-700' }
+const KNOWN = Object.assign({}, ...FEATURE_GROUPS.map(([, m]) => m))
+const ORDER = Object.keys(KNOWN)
+const label = (k) => KNOWN[k] || k.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
+const byOrder = (a, b) => (ORDER.indexOf(a) + 1 || 999) - (ORDER.indexOf(b) + 1 || 999)
+
+const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`
+const savePct = (p) => (p.annualPrice && p.monthlyPrice ? Math.max(0, Math.round((1 - p.annualPrice / (p.monthlyPrice * 12)) * 100)) : 0)
+const GRID_COLS = { 1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }
+
+// Card highlights: what this plan adds over the previous one, but only claim
+// "Everything in X, plus" when the previous plan really is a subset.
+function highlights(plans, i) {
+  const feats = [...(plans[i].features || [])].sort(byOrder)
+  const prev = plans[i - 1]
+  if (prev && prev.features.every((f) => feats.includes(f))) {
+    const extra = feats.filter((f) => !prev.features.includes(f))
+    if (extra.length) return { heading: `Everything in ${prev.name}, plus:`, items: extra }
+  }
+  // Lead with what sets this plan apart; features every plan has go last.
+  const common = (f) => plans.every((p) => (p.features || []).includes(f))
+  return { heading: 'Includes:', items: [...feats.filter((f) => !common(f)), ...feats.filter(common)] }
 }
 
-function themeFor(plan) {
-  const key = String(plan?.key || plan?.name || '').toLowerCase()
-  if (key.includes('start'))   return PLAN_THEMES.starter
-  if (key.includes('pro'))     return PLAN_THEMES.professional
-  if (key.includes('bus'))     return PLAN_THEMES.business
-  if (key.includes('team'))    return PLAN_THEMES.business
-  if (key.includes('enterp'))  return PLAN_THEMES.business
-  return PLAN_THEMES.default
-}
+const faqs = [
+  { q: 'When will my card be charged?', a: 'Your card is charged once the free trial ends. Cancel any time before then from Settings → Billing and you won’t be charged.' },
+  { q: 'Can I switch plans later?', a: 'Yes. You can upgrade or downgrade from Settings → Billing.' },
+  { q: 'What payment methods do you accept?', a: 'Major credit and debit cards, processed securely by Stripe.' },
+  { q: 'Are there long-term contracts?', a: 'No. Plans are month-to-month, or annual if you prefer to pay yearly and save.' },
+]
 
 export default function Pricing() {
   const [plans, setPlans] = useState([])
@@ -110,14 +78,16 @@ export default function Pricing() {
     api('/public/signup/plans').then(setPlans).catch((e) => setErr(e.message)).finally(() => setLoading(false))
   }, [])
 
-  const annualSavePct = (p) => {
-    if (!p?.annualPrice || !p?.monthlyPrice) return 0
-    const full = p.monthlyPrice * 12
-    return Math.max(0, Math.round(((full - p.annualPrice) / full) * 100))
-  }
+  const maxSave = Math.max(0, ...plans.map(savePct))
+  const trialDays = plans.length && plans.every((p) => p.trialDays === plans[0].trialDays) ? plans[0].trialDays : 30
+  const allFeatures = [...new Set(plans.flatMap((p) => p.features || []))].sort(byOrder)
+  const groups = [
+    ...FEATURE_GROUPS.map(([g, m]) => [g, allFeatures.filter((f) => f in m)]),
+    ['Other', allFeatures.filter((f) => !(f in KNOWN))],
+  ].filter(([, fs]) => fs.length)
 
   return (
-    <div className="relative overflow-hidden">
+    <div>
       <SEO
         title={PAGES.pricing.title}
         description={PAGES.pricing.description}
@@ -128,227 +98,220 @@ export default function Pricing() {
           { name: 'Pricing', path: '/pricing' },
         ])}
       />
-      {/* Soft gradient backdrop */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[620px] -z-10"
-        style={{ background: 'radial-gradient(ellipse at 50% -20%, rgba(249,115,22,0.22), transparent 60%), linear-gradient(180deg,#f6faff,#ffffff)' }} />
-      {/* Decorative dot grid */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[620px] -z-10 opacity-[0.35]"
-        style={{ backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)', backgroundSize: '22px 22px', maskImage: 'linear-gradient(180deg, black, transparent 70%)' }} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-24">
-        {/* Hero */}
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-700 border border-brand-100 shadow-sm">
-            <Sparkles size={12} /> Simple, honest pricing no hidden fees
-          </span>
-          <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.05]">
-            Pricing built for{' '}
-            <span className="bg-gradient-to-r from-brand-500 via-brand-600 to-amber-500 bg-clip-text text-transparent">
-              every shop.
-            </span>
-          </h1>
-          <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-            Full feature access during your <strong className="text-slate-900">30-day free trial</strong>.
-            Your card will be charged after the trial ends. Cancel any time, right from Settings.
-          </p>
+      {/* ───────────── Hero + plans ───────────── */}
+      <section className="relative overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10"
+          style={{ background: 'linear-gradient(180deg,#f6f7f9 0%,#ffffff 420px)' }} />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[480px] -z-10 opacity-60"
+          style={{
+            backgroundImage: 'linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+            maskImage: 'radial-gradient(70% 80% at 50% 0%, black, transparent 75%)',
+            WebkitMaskImage: 'radial-gradient(70% 80% at 50% 0%, black, transparent 75%)',
+          }} />
 
-          {/* Monthly / Annual toggle */}
-          <div className="mt-8 inline-flex items-center gap-1 p-1 bg-white/70 backdrop-blur rounded-full border border-slate-200 shadow-sm">
-            <button onClick={() => setAnnual(false)}
-              className={`px-6 py-2 rounded-full text-sm font-semibold transition ${!annual ? 'bg-slate-900 text-white shadow' : 'text-slate-600 hover:text-slate-900'}`}>
-              Monthly
-            </button>
-            <button onClick={() => setAnnual(true)}
-              className={`px-6 py-2 rounded-full text-sm font-semibold transition inline-flex items-center gap-2 ${annual ? 'bg-slate-900 text-white shadow' : 'text-slate-600 hover:text-slate-900'}`}>
-              Annual
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${annual ? 'bg-emerald-400 text-emerald-900' : 'bg-emerald-100 text-emerald-700'}`}>SAVE ~20%</span>
-            </button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-20">
+          <div className="max-w-2xl mx-auto text-center">
+            <h1 className="font-display font-extrabold text-slate-900 text-4xl sm:text-5xl lg:text-6xl leading-[1.04] [text-wrap:balance]">
+              Simple pricing for auto repair shops
+            </h1>
+            <p className="mt-6 text-lg text-slate-600 leading-relaxed">
+              Every plan starts with a {trialDays}-day free trial with full access. Your card is charged
+              after the trial ends. Cancel any time, right from Settings.
+            </p>
+
+            <div role="group" aria-label="Billing period"
+              className="mt-9 inline-flex items-center p-1 rounded-full bg-white border border-slate-300">
+              {[[false, 'Monthly'], [true, 'Annual']].map(([val, text]) => (
+                <button key={text} type="button" onClick={() => setAnnual(val)} aria-pressed={annual === val}
+                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600
+                    ${annual === val ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'}`}>
+                  {text}
+                  {val && maxSave > 0 && (
+                    <span className={`ml-2 text-xs font-semibold ${annual ? 'text-brand-300' : 'text-brand-700'}`}>Save up to {maxSave}%</span>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {loading && (
-          <div className="mt-24 flex justify-center text-slate-500">
-            <Loader2 className="animate-spin mr-2" size={18} /> Loading plans…
-          </div>
-        )}
-        {err && (
-          <div className="mt-10 max-w-xl mx-auto p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-800">{err}</div>
-        )}
+          {loading && (
+            <div className="mt-20 flex justify-center text-slate-500" role="status">
+              <Loader2 className="animate-spin mr-2" size={18} aria-hidden="true" /> Loading plans…
+            </div>
+          )}
+          {err && (
+            <div className="mt-12 max-w-xl mx-auto p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-800">
+              Plans couldn&rsquo;t be loaded ({err}). Refresh the page, or <Link to="/contact?topic=sales" className="font-semibold underline">ask us for pricing</Link>.
+            </div>
+          )}
 
-        {!loading && !err && (
-          <>
-            {/* Plan cards */}
-            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-              {plans.map((p) => {
-                const theme = themeFor(p)
-                const Icon = theme.icon
+          {!loading && !err && (
+            <div className={`mt-14 grid gap-5 md:grid-cols-2 ${GRID_COLS[Math.min(plans.length, 4)] || 'lg:grid-cols-3'} items-stretch`}>
+              {plans.map((p, i) => {
+                const dark = p.highlighted
                 const price = annual && p.annualPrice ? p.annualPrice / 12 : p.monthlyPrice
-                const total = annual ? p.annualPrice : p.monthlyPrice
-                const save = annualSavePct(p)
-                const isTop = p.highlighted
-
+                const h = highlights(plans, i)
+                const shown = h.items.slice(0, 7)
                 return (
                   <div key={p.key}
-                    className={`relative flex flex-col rounded-3xl p-8 transition-all duration-300 group
-                      ${isTop
-                        ? `bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white shadow-2xl ${theme.glow} ring-1 ring-white/10 md:-mt-6 md:mb-6 hover:shadow-[0_30px_80px_-15px_rgba(37,84,245,0.5)]`
-                        : `bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-slate-300`}`}>
-
-                    {isTop && (
-                      <>
-                        {/* Glow halo */}
-                        <div aria-hidden className="absolute -inset-px rounded-3xl bg-gradient-to-br from-brand-500/50 via-amber-500/30 to-brand-600/50 -z-10 blur-xl opacity-60" />
-                        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-bold rounded-full bg-gradient-to-r from-amber-300 via-brand-500 to-brand-700 text-white shadow-lg uppercase tracking-wider">
-                          <Star size={11} className="fill-white" /> Most Popular
-                        </span>
-                      </>
+                    className={`relative flex flex-col rounded-2xl p-7 ${dark ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200'}`}
+                    style={{ boxShadow: dark ? '0 30px 60px -24px rgba(15,23,42,.55)' : '0 1px 2px rgba(15,23,42,.04), 0 18px 40px -24px rgba(15,23,42,.2)' }}>
+                    {dark && (
+                      <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-brand-500 text-white text-xs font-semibold">Recommended</span>
                     )}
+                    <h2 className="font-display font-extrabold text-xl">{p.name}</h2>
+                    <p className={`mt-2 text-sm leading-relaxed min-h-[2.5rem] ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{p.tagline}</p>
 
-                    {/* Plan logo badge */}
-                    <div className={`w-14 h-14 rounded-2xl grid place-items-center shadow-lg
-                      bg-gradient-to-br ${theme.gradient} ${isTop ? 'ring-2 ring-white/20' : `ring-1 ${theme.ring}`}
-                      group-hover:scale-110 group-hover:rotate-[-6deg] transition-transform duration-300`}>
-                      <Icon size={26} className="text-white drop-shadow" />
+                    <div className="mt-6 flex items-baseline gap-1.5">
+                      <span className="font-display font-extrabold text-5xl tracking-tight tabular-nums">{money(price)}</span>
+                      <span className={dark ? 'text-slate-400' : 'text-slate-500'}>/month</span>
                     </div>
-
-                    <div className="mt-5 flex items-center gap-2">
-                      <h3 className={`text-xl font-bold ${isTop ? 'text-white' : 'text-slate-900'}`}>{p.name}</h3>
+                    <div className={`mt-1 text-sm ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+                      {annual && p.annualPrice
+                        ? <>Billed {money(p.annualPrice)} yearly{savePct(p) > 0 && <> · save {savePct(p)}%</>}</>
+                        : 'Billed monthly, no commitment'}
                     </div>
-                    <p className={`mt-2 text-sm leading-relaxed min-h-[2.75rem] ${isTop ? 'text-slate-300' : 'text-slate-600'}`}>
-                      {p.tagline || ' '}
-                    </p>
-
-                    {/* Price */}
-                    <div className="mt-6 flex items-baseline gap-1">
-                      <span className={`text-sm font-semibold mr-0.5 ${isTop ? 'text-slate-400' : 'text-slate-500'}`}>$</span>
-                      <span className={`text-6xl font-extrabold tracking-tight tabular-nums ${isTop ? 'text-white' : 'text-slate-900'}`}>
-                        {Math.round(price)}
-                      </span>
-                      <span className={`text-sm ml-1 ${isTop ? 'text-slate-400' : 'text-slate-500'}`}>/month</span>
-                    </div>
-                    <div className={`mt-1 text-xs ${isTop ? 'text-slate-400' : 'text-slate-500'}`}>
-                      {annual ? (
-                        <>Billed <strong className={isTop ? 'text-slate-200' : 'text-slate-700'}>${total}</strong>/year
-                          {save > 0 && <span className="ml-1.5 font-semibold text-emerald-500">— save {save}%</span>}
-                        </>
-                      ) : 'Billed monthly, no commitment'}
-                    </div>
-
                     {p.trialDays > 0 && (
-                      <div className={`mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold w-fit
-                        ${isTop ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30' : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100'}`}>
-                        <Clock size={11} /> {p.trialDays}-day free trial included
-                      </div>
+                      <div className={`mt-3 text-sm font-medium ${dark ? 'text-emerald-300' : 'text-emerald-700'}`}>{p.trialDays}-day free trial</div>
                     )}
 
-                    {/* CTA */}
                     <Link to={`/contact?topic=demo&plan=${p.key}`}
-                      className={`mt-7 inline-flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl font-semibold text-sm transition-all
-                        ${isTop
-                          ? 'bg-white text-slate-900 hover:bg-slate-100 shadow-lg hover:shadow-xl'
-                          : `bg-gradient-to-r ${theme.gradient} text-white shadow-md hover:shadow-lg hover:brightness-110`}`}>
+                      className={`mt-6 inline-flex items-center justify-center w-full px-4 py-3 rounded-xl font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+                        ${dark ? 'bg-brand-500 text-white hover:bg-brand-600 focus-visible:outline-white' : 'bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline-brand-600'}`}>
                       Book a Demo
-                      <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
                     </Link>
 
-                    {/* Divider */}
-                    <div className={`mt-7 pt-6 border-t ${isTop ? 'border-white/10' : 'border-slate-100'}`}>
-                      <div className={`text-[11px] font-bold uppercase tracking-wider mb-3 ${isTop ? 'text-slate-400' : theme.accent}`}>
-                        What's included
-                      </div>
-                      <ul className={`space-y-3 text-sm flex-1 ${isTop ? 'text-slate-200' : 'text-slate-700'}`}>
-                        {(p.features || []).map((f) => {
-                          const label = String(f).replace(/_/g, ' ')
-                          const { icon: FIcon, tint } = iconFor(label)
-                          return (
-                            <li key={f} className="flex items-start gap-3 group/feat">
-                              <span className={`mt-0.5 flex-shrink-0 w-7 h-7 rounded-lg grid place-items-center shadow-sm
-                                bg-gradient-to-br ${tint}
-                                ${isTop ? 'ring-1 ring-white/20' : 'ring-1 ring-white/40'}
-                                group-hover/feat:scale-110 group-hover/feat:-rotate-3 transition-transform duration-200`}>
-                                <FIcon size={14} className="text-white drop-shadow" strokeWidth={2.3} />
-                              </span>
-                              <span className="leading-relaxed pt-0.5">{label}</span>
-                            </li>
-                          )
-                        })}
+                    <div className={`mt-7 pt-6 border-t ${dark ? 'border-white/10' : 'border-slate-200'}`}>
+                      <div className={`text-sm font-semibold ${dark ? 'text-white' : 'text-slate-900'}`}>{h.heading}</div>
+                      <ul className={`mt-3 space-y-2.5 text-sm ${dark ? 'text-slate-200' : 'text-slate-700'}`}>
+                        {shown.map((f) => (
+                          <li key={f} className="flex items-start gap-2.5">
+                            <Check size={16} className={`mt-0.5 shrink-0 ${dark ? 'text-brand-400' : 'text-brand-600'}`} aria-hidden="true" />
+                            {label(f)}
+                          </li>
+                        ))}
                       </ul>
+                      {h.items.length > shown.length && (
+                        <a href="#compare" className={`mt-3 inline-block text-sm font-semibold ${dark ? 'text-brand-300 hover:text-brand-200' : 'text-brand-700 hover:text-brand-800'}`}>
+                          + {h.items.length - shown.length} more in the comparison
+                        </a>
+                      )}
                     </div>
                   </div>
                 )
               })}
             </div>
+          )}
 
-            {/* Trust strip */}
-            <div className="mt-20">
-              <div className="text-center text-xs font-bold uppercase tracking-wider text-slate-500 mb-6">
-                Every plan includes
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                {[
-                  { icon: ShieldCheck, title: 'Bank-grade security', body: 'AES-GCM at rest. TLS everywhere.' },
-                  { icon: Zap,         title: 'Setup in minutes',   body: 'No installs. No training needed.' },
-                  { icon: CreditCard,  title: 'Charged after trial', body: 'Card charges when the 30 days end — cancel any time before.' },
-                  { icon: HelpCircle,  title: 'Cancel any time',    body: 'From Settings → Billing.' },
-                ].map((item) => (
-                  <div key={item.title} className="flex flex-col items-start gap-2 p-4 rounded-xl bg-white/60 backdrop-blur border border-slate-200/70 hover:border-slate-300 hover:shadow-sm transition">
-                    <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-white grid place-items-center shadow-md">
-                      <item.icon size={17} />
-                    </span>
-                    <div className="font-semibold text-slate-900 text-sm">{item.title}</div>
-                    <div className="text-xs text-slate-600 leading-relaxed">{item.body}</div>
-                  </div>
+          <ul className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 text-sm text-slate-700 max-w-5xl mx-auto">
+            {[
+              [CalendarCheck, `${trialDays}-day free trial on every plan`],
+              [Settings, 'Month-to-month, cancel from Settings'],
+              [CreditCard, 'Card payments processed by Stripe'],
+              [ShieldCheck, 'Each shop’s data kept separate'],
+            ].map(([Icon, text]) => (
+              <li key={text} className="flex items-center gap-2.5">
+                <Icon size={18} className="text-brand-600 shrink-0" aria-hidden="true" /> {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───────────── Compare plans ───────────── */}
+      {!loading && !err && plans.length > 0 && (
+        <section id="compare" className="bg-[#f6f7f9] border-y border-slate-200 scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Compare plans</h2>
+            <p className="mt-3 text-slate-600">Everything each plan includes, side by side.</p>
+
+            <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full min-w-[640px] text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200">
+                    <th scope="col" className="sticky left-0 bg-white text-left font-semibold text-slate-900 px-5 py-4 w-[34%]">Feature</th>
+                    {plans.map((p) => (
+                      <th key={p.key} scope="col" className="px-4 py-4 text-center align-bottom">
+                        <div className="font-semibold text-slate-900">{p.name}</div>
+                        <div className="text-slate-500 font-normal">{money(annual && p.annualPrice ? p.annualPrice / 12 : p.monthlyPrice)}/mo</div>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                {groups.map(([g, fs]) => (
+                  <tbody key={g}>
+                    <tr>
+                      <th scope="colgroup" colSpan={plans.length + 1}
+                        className="sticky left-0 bg-slate-50 text-left px-5 py-2.5 font-semibold text-slate-900 border-y border-slate-200">
+                        {g}
+                      </th>
+                    </tr>
+                    {fs.map((f) => (
+                      <tr key={f} className="border-b border-slate-100 last:border-0">
+                        <th scope="row" className="sticky left-0 bg-white text-left font-normal text-slate-700 px-5 py-3">{label(f)}</th>
+                        {plans.map((p) => (
+                          <td key={p.key} className="px-4 py-3 text-center">
+                            {p.features.includes(f)
+                              ? <><Check size={18} className="inline text-brand-600" aria-hidden="true" /><span className="sr-only">Included</span></>
+                              : <><Minus size={16} className="inline text-slate-300" aria-hidden="true" /><span className="sr-only">Not included</span></>}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
                 ))}
-              </div>
+              </table>
             </div>
+          </div>
+        </section>
+      )}
 
-            {/* Mini FAQ */}
-            <div className="mt-20 max-w-3xl mx-auto">
-              <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold text-slate-900">Pricing questions, answered</h2>
-                <p className="mt-2 text-sm text-slate-600">Still unsure? Head to the <a href="/faq" className="text-brand-600 font-semibold hover:underline">full FAQ</a>.</p>
-              </div>
-              <div className="space-y-3">
-                {[
-                  { q: 'When will my card be charged?', a: 'Your card is charged once the 30-day free trial ends. Cancel any time before then from Settings → Billing and you won\'t be charged.' },
-                  { q: 'Can I switch plans later?',                   a: 'Yes. Upgrade or downgrade at any time from Settings → Billing. We prorate the difference automatically.' },
-                  { q: 'What payment methods do you accept?',          a: 'All major cards via Stripe. Enterprise customers can request ACH or invoicing.' },
-                ].map((item) => (
-                  <details key={item.q} className="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-md transition">
-                    <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-slate-900">
-                      {item.q}
-                      <span className="ml-2 w-6 h-6 rounded-full bg-slate-100 grid place-items-center text-slate-500 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
-                    </summary>
-                    <p className="mt-3 text-sm text-slate-600 leading-relaxed">{item.a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
+      {/* ───────────── Pricing FAQ ───────────── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-3 gap-10 lg:gap-16">
+        <div>
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Pricing questions</h2>
+          <p className="mt-4 text-slate-600">
+            More answers in the <Link to="/faq" className="font-semibold text-brand-700 hover:text-brand-800">full FAQ</Link>.
+          </p>
+        </div>
+        <div className="lg:col-span-2 divide-y divide-slate-200 border-y border-slate-200">
+          {faqs.map((f) => (
+            <details key={f.q} className="group">
+              <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none font-semibold text-slate-900 text-base sm:text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                {f.q}
+                <ChevronDown size={20} className="shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <p className="pb-5 pr-8 text-[15px] text-slate-600 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
-            {/* Secondary CTA / sales */}
-            <div className="mt-20 relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 p-8 sm:p-10">
-              <div aria-hidden className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-brand-500/20 blur-3xl" />
-              <div aria-hidden className="absolute -bottom-24 -left-10 w-80 h-80 rounded-full bg-amber-500/20 blur-3xl" />
-              <div className="relative flex flex-col sm:flex-row sm:items-center gap-6">
-                <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur ring-1 ring-white/20 grid place-items-center text-white flex-shrink-0">
-                  <Users size={26} />
-                </div>
-                <div className="flex-1">
-                  <div className="text-xl font-bold text-white">Running multiple shops or need SSO?</div>
-                  <div className="mt-1 text-sm text-slate-300 max-w-xl">
-                    Enterprise, multi-location, custom integrations we'll build pricing that fits.
-                    Typical response in under one business hour.
-                  </div>
-                </div>
-                <a href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-slate-900 font-semibold text-sm hover:bg-slate-100 shadow-lg flex-shrink-0">
-                  <Phone size={14} /> Talk to sales <ArrowRight size={14} />
-                </a>
-              </div>
+      {/* ───────────── CTA ───────────── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
+        <div className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-14 sm:p-16 text-center">
+          <div aria-hidden className="absolute inset-0"
+            style={{ background: 'radial-gradient(60% 80% at 50% 120%, rgba(249,115,22,0.35), transparent 70%)' }} />
+          <div className="relative">
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white">Not sure which plan fits?</h2>
+            <p className="mt-5 text-slate-300 max-w-xl mx-auto text-lg">
+              Tell us how your shop runs and we&rsquo;ll walk you through the right plan. We reply within one business day.
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <Link to="/contact?topic=demo"
+                className="inline-flex items-center px-7 py-4 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors">
+                Book a Demo
+              </Link>
+              <Link to="/contact?topic=sales"
+                className="inline-flex items-center px-7 py-4 rounded-xl text-white font-semibold border border-white/30 hover:border-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors">
+                Talk to sales
+              </Link>
             </div>
-          </>
-        )}
-      </div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
