@@ -79,15 +79,7 @@ export default function Home() {
             paper, spreadsheets, and sticky notes.
           </SectionHead>
 
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-200">
-            {capabilities.map((f) => (
-              <div key={f.title} className="p-7 border-b border-r border-slate-200">
-                <f.Icon size={22} className="text-brand-600" aria-hidden="true" />
-                <h3 className="mt-4 font-semibold text-slate-900 text-[17px]">{f.title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{f.body}</p>
-              </div>
-            ))}
-          </div>
+          <CapabilityGrid />
 
           <Link to="/features"
             className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-800">
@@ -507,6 +499,51 @@ const pricingHighlights = [
   { Icon: CalendarCheck, title: 'No Long-Term Contracts', body: 'Month-to-month flexibility. No lock-in. Cancel anytime.' },
   { Icon: Puzzle,       title: 'Optional Add-Ons',        body: 'Choose advanced features only when your business needs them.' },
 ]
+
+// Feature grid: borders light up under a cursor spotlight (fine pointers only)
+// and cells fade in once, staggered, when the grid scrolls into view.
+function CapabilityGrid() {
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
+  const [lit, setLit] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window)) { setShown(true); return }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect() } }, { threshold: 0.15 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const move = (e) => {
+    if (e.pointerType !== 'mouse') return
+    const r = ref.current.getBoundingClientRect()
+    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`)
+    if (!lit) setLit(true)
+  }
+
+  return (
+    <div ref={ref} onPointerMove={move} onPointerLeave={() => setLit(false)}
+      className="relative mt-14 p-px rounded-2xl overflow-hidden bg-slate-200">
+      <div aria-hidden className={`absolute inset-0 transition-opacity duration-500 ${lit ? 'opacity-100' : 'opacity-0'}`}
+        style={{ background: 'radial-gradient(340px circle at var(--mx) var(--my), rgba(249,115,22,.85), rgba(249,115,22,.15) 45%, transparent 70%)' }} />
+      <div className="relative grid sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-[15px] overflow-hidden">
+        {capabilities.map((f, i) => (
+          <div key={f.title} className="group p-7 sm:last:col-span-2 lg:last:col-span-1 bg-white/[0.96] transition-colors duration-300 hover:bg-white/[0.88]">
+            <div className={`cap-cell ${shown ? 'is-in' : ''}`} style={{ transitionDelay: `${i * 70}ms` }}>
+              <span className="inline-grid place-items-center w-11 h-11 rounded-xl bg-brand-50 text-brand-600 transition-[background-color,color,transform] duration-300 group-hover:bg-brand-500 group-hover:text-white group-hover:-rotate-6 group-hover:scale-105">
+                <f.Icon size={21} aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 font-semibold text-slate-900 text-[17px]">{f.title}</h3>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{f.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const capabilities = [
   { Icon: FileText,       title: 'Estimates & repair orders', body: 'Build an estimate in minutes with labor, parts, fees, discounts, and taxes — then convert to a repair order in one click.' },

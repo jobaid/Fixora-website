@@ -52,7 +52,12 @@ html { scroll-behavior: smooth; }
 }
 .typing-dot { animation: typing 1.2s infinite; }
 
+/* Home feature grid: one staggered reveal (delay set inline per cell). */
+.cap-cell { opacity: 0; translate: 0 14px; transition: opacity .6s cubic-bezier(.21,.68,.3,1), translate .6s cubic-bezier(.21,.68,.3,1); }
+.cap-cell.is-in { opacity: 1; translate: 0 0; }
+
 @media (prefers-reduced-motion: reduce) {
+  .cap-cell { opacity: 1; translate: none; transition: none; }
   .animate-fade-up, .drift, .typing-dot { animation: none !important; opacity: 1 !important; }
   .parallax { transform: rotate(var(--r, 0deg)) !important; transition: none !important; }
   .stage-panel, .stage-panel:hover { transition: none; scale: none; }
