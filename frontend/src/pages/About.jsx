@@ -3,7 +3,7 @@ import { Mail, ShieldCheck, Receipt, LifeBuoy } from 'lucide-react'
 import SEO from '../components/SEO'
 import CtaBand, { ctaPrimary, ctaSecondary } from '../components/CtaBand'
 import { DashboardMock } from '../components/ProductPanels'
-import { PAGES, SITE, breadcrumbJsonLd } from '../lib/seo-config'
+import { PAGES, PROMO, SITE, breadcrumbJsonLd } from '../lib/seo-config'
 
 const facts = [
   { label: 'Developed', value: '2025' },
@@ -20,7 +20,7 @@ const commitments = [
   {
     Icon: Receipt,
     title: 'Transparent pricing',
-    body: `Plans start at $${SITE.startingPriceUSD} per month, with a ${SITE.trialDays}-day free trial. Optional add-ons such as digital inspections, online payments, and customer chat also come with a ${SITE.trialDays}-day free trial, so you only pay for what you use.`,
+    body: `Plans start at $${SITE.startingPriceUSD} per month, with a ${SITE.trialDays}-day free trial. Optional add-ons such as digital inspections, online payments, and customer chat also come with a ${SITE.trialDays}-day free trial, so you only pay for what you use.${PROMO ? ' ' + PROMO : ''}`,
   },
   {
     Icon: LifeBuoy,

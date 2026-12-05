@@ -82,7 +82,7 @@ export default function SoftwareVsSpreadsheets() {
         <li><strong>Start new jobs in the software</strong> and finish in-progress jobs the old way.</li>
         <li><strong>Run both for a week or two,</strong> then make the software your system of record.</li>
       </ol>
-      <p>For a step-by-step version, see <Link to="/lp/switch-to-fixoraerp">how switching to Fixora works</Link>.</p>
+      <p>For a closer look at what changes day to day, see <Link to="/shop-management-software">replacing paper and spreadsheets with Fixora</Link>.</p>
 
       <h2>Frequently asked questions</h2>
       {faqs.map((f) => (

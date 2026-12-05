@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight, ShieldCheck, ClipboardCheck, Users, Wrench,
@@ -8,19 +8,17 @@ import {
 } from 'lucide-react'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
-import { PAGES, softwareAppJsonLd } from '../lib/seo-config'
+import { PAGES, PROMO, softwareAppJsonLd } from '../lib/seo-config'
 import { Panel, DashboardMock, ChatPanel, InvoicePanel, InspectionPanel, JobsPanel } from '../components/ProductPanels'
 
 export default function Home() {
-  // Same page serves / and the landing page; each gets its own canonical.
-  const page = useLocation().pathname === PAGES.switchToFixora.path ? PAGES.switchToFixora : PAGES.home
   return (
     <>
       <SEO
-        title={page.title}
-        description={page.description}
-        keywords={page.keywords}
-        path={page.path}
+        title={PAGES.home.title}
+        description={PAGES.home.description}
+        keywords={PAGES.home.keywords}
+        path={PAGES.home.path}
         jsonLd={[softwareAppJsonLd()]}
       />
 
@@ -151,6 +149,7 @@ export default function Home() {
                   <span className="text-slate-300 text-lg">/month</span>
                 </div>
                 <p className="mt-3 text-sm text-slate-400">{pricingHighlights[0].body}</p>
+                {PROMO && <p className="mt-3 text-sm font-medium text-brand-300">{PROMO}</p>}
               </div>
             </div>
 
@@ -570,7 +569,7 @@ const faqs = [
   },
   {
     q: 'How much does Fixora cost?',
-    a: 'Plans start at $150 per month. Additional advanced features may be available as optional paid add-ons. See the Pricing page for full details.',
+    a: `Plans start at $150 per month. ${PROMO ? PROMO + ' ' : ''}Additional advanced features may be available as optional paid add-ons. See the Pricing page for full details.`,
   },
   {
     q: 'Are there any hidden fees?',

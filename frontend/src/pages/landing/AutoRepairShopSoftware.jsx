@@ -104,7 +104,7 @@ export default function AutoRepairShopSoftware() {
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
         <h2 className="text-3xl font-bold text-slate-900">Try {SITE.name} free for 30 days</h2>
-        <p className="mt-3 text-slate-600">No credit card required. No lock-in. Full access during your trial.</p>
+        <p className="mt-3 text-slate-600">No charge until your trial ends. No lock-in. Full access during your trial.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/contact?topic=demo" onClick={() => track.demoClick('lp_autorepair_bottom')} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-brand-500 to-brand-700 text-white font-semibold hover:brightness-110">
             Book a Demo <ArrowRight size={16} aria-hidden="true" />

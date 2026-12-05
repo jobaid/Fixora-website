@@ -30,7 +30,6 @@ func TestSitemapXML(t *testing.T) {
 		`<urlset`,
 		"https://www.fixoraerp.com/",
 		"https://www.fixoraerp.com/pricing",
-		"https://www.fixoraerp.com/lp/switch-to-fixoraerp",
 		"https://www.fixoraerp.com/shop-management-software",
 		"https://www.fixoraerp.com/blog/best-shop-management-software-for-small-business",
 	} {

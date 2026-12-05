@@ -30,7 +30,6 @@ type sitemapEntry struct {
 // Keep this list in sync with frontend/src/lib/seo-config.js SITEMAP_ROUTES.
 var sitemapRoutes = []sitemapEntry{
 	{"/", "weekly", "1.0"},
-	{"/lp/switch-to-fixoraerp", "monthly", "0.95"},
 	{"/shop-management-software", "monthly", "0.9"},
 	{"/auto-repair-shop-software", "monthly", "0.9"},
 	{"/small-business-shop-management-software", "monthly", "0.9"},

@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, CheckCircle2, DollarSign, Zap, ShieldCheck, CreditCard } from 'lucide-react'
 import SEO from '../../components/SEO'
-import { PAGES, SITE, breadcrumbJsonLd, softwareAppJsonLd, faqPageJsonLd } from '../../lib/seo-config'
+import { PAGES, PROMO, SITE, breadcrumbJsonLd, softwareAppJsonLd, faqPageJsonLd } from '../../lib/seo-config'
 import { track } from '../../lib/analytics'
 
 const faqs = [
   { q: 'Is Fixora suited for a one-person or one-bay shop?',    a: 'Yes. Fixora is designed for independent shops that want modern tools without an enterprise price tag. The smallest plans do not charge per seat for your core workflow.' },
-  { q: 'What does it cost to start?',                                a: 'Plans start at $150 per month, with a 30-day free trial on every plan. No setup fees. No mandatory onboarding package. You can cancel in Settings any time and your data is yours to export.' },
-  { q: 'How long does setup take?',                                   a: 'Most small shops are live in a single afternoon. You add your shop profile, taxes, labor rate, and a few templates. Customers and vehicles can be imported from a spreadsheet or added as you go.' },
+  { q: 'What does it cost to start?',                                a: `Plans start at $150 per month, with a 30-day free trial on every plan. ${PROMO ? PROMO + ' ' : ''}No setup fees. No mandatory onboarding package. You can cancel in Settings any time and your data is yours to export.` },
+  { q: 'How long does setup take?',                                   a: 'Most small shops are live in a single afternoon. You add your shop profile, taxes, labor rate, and a few templates. Our team helps you bring over your customer and vehicle information, or you add it as jobs come in.' },
   { q: 'Can I keep my current email account?',                        a: 'Yes. Connect your existing Gmail, Outlook, or SMTP provider so share links, authorization requests, and receipts come from your shop’s email address.' },
 ]
 
@@ -103,7 +103,7 @@ export default function SmallBusinessShopManagement() {
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
         <h2 className="text-3xl font-bold text-slate-900">Try {SITE.name} free for 30 days</h2>
-        <p className="mt-3 text-slate-600">No credit card required. No seat minimums. No mandatory onboarding package.</p>
+        <p className="mt-3 text-slate-600">No charge until your trial ends. No seat minimums. No mandatory onboarding package.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/contact?topic=demo" onClick={() => track.demoClick('lp_smallbiz_bottom')} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-brand-500 to-brand-700 text-white font-semibold hover:brightness-110">
             Book a Demo <ArrowRight size={16} aria-hidden="true" />

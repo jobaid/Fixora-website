@@ -25,6 +25,12 @@ export const SITE = {
 export const APP_ORIGIN =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_APP_ORIGIN) ||
   SITE.url
+// Limited Fixora Basic offer. Shows next to the $150 starting price until it ends.
+// ponytail: date-gated string; delete once the offer is over.
+export const PROMO = new Date() < new Date('2027-01-01T00:00:00')
+  ? 'Limited offer: Fixora Basic is $79/month for shops that sign up by December 31, 2026.'
+  : ''
+
 export const SIGNUP_URL = `${APP_ORIGIN}/signup`
 export const SIGNIN_URL =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SIGNIN_URL) ||
@@ -38,17 +44,9 @@ export const PAGES = {
     path: '/',
     title: 'Fixora — Shop Management Software for Auto Repair Shops',
     description:
-      'Fixora is cloud-based shop management software built for independent auto repair shops. Run estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and shop reporting from one dashboard. 30-day free trial, no credit card required.',
+      'Fixora is cloud-based shop management software built for independent auto repair shops. Run estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and shop reporting from one dashboard. 30-day free trial, no charge until it ends.',
     keywords:
       'shop management software, auto repair shop software, repair shop management system, cloud shop management, digital vehicle inspection, repair order software',
-  },
-  switchToFixora: {
-    path: '/lp/switch-to-fixoraerp',
-    title: 'Switch to Fixora — Migrate Your Auto Repair Shop Software',
-    description:
-      'Switching to Fixora from another shop management tool? Import your customers and vehicles, keep your invoice history, and go live in a single afternoon. 30-day free trial, no credit card required.',
-    keywords:
-      'switch to fixora, migrate shop management software, change auto repair software, fixora migration, fixora onboarding',
   },
   features: {
     path: '/features',
@@ -62,7 +60,7 @@ export const PAGES = {
     path: '/pricing',
     title: 'Pricing — Fixora Shop Management Software',
     description:
-      'Straightforward pricing for Fixora shop management software. Monthly or annual billing on every plan with a 30-day free trial. Cancel any time. No credit card required to start.',
+      'Straightforward pricing for Fixora shop management software. Monthly or annual billing on every plan with a 30-day free trial. Cancel any time. No charge until your trial ends.',
     keywords:
       'shop management software pricing, auto repair software cost, fixora pricing, repair shop software cost',
   },
@@ -116,11 +114,11 @@ export const PAGES = {
   // SEO landing pages
   shopMgmt: {
     path: '/shop-management-software',
-    title: 'Shop Management Software — Fixora for Auto Repair Shops',
+    title: 'Shop Management Software to Replace Paper and Spreadsheets — Fixora',
     description:
-      'Fixora is cloud-based shop management software for auto repair shops. Replace paper, spreadsheets, and legacy tools with one connected system for estimates, repair orders, inspections, and invoicing. Start a 30-day free trial.',
+      'Still running your repair shop on paper tickets and spreadsheets? Fixora shop management software puts estimates, repair orders, inspections, approvals, and payments in one record. 30-day free trial.',
     keywords:
-      'shop management software, cloud shop management, auto repair shop management, repair order software',
+      'shop management software, replace shop spreadsheets, paperless repair shop, repair order software, shop management system',
   },
   smallBiz: {
     path: '/small-business-shop-management-software',
@@ -199,7 +197,6 @@ export const PAGES = {
 // Routes included in sitemap.xml (keep in sync with backend/internal/api/seo.go).
 export const SITEMAP_ROUTES = [
   { page: PAGES.home, priority: 1.0, changefreq: 'weekly' },
-  { page: PAGES.switchToFixora, priority: 0.95, changefreq: 'monthly' },
   { page: PAGES.shopMgmt, priority: 0.9, changefreq: 'monthly' },
   { page: PAGES.autoRepair, priority: 0.9, changefreq: 'monthly' },
   { page: PAGES.smallBiz, priority: 0.9, changefreq: 'monthly' },

@@ -8,7 +8,6 @@ const columns = [
     title: 'Resources',
     links: [
       ['/blog', 'Blog'],
-      ['/lp/switch-to-fixoraerp', 'Switch to Fixora'],
       ['/auto-repair-shop-software', 'Auto repair shop software'],
       ['/shop-management-software', 'Shop management software'],
     ],
