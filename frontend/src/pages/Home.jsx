@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
-import { PAGES, PROMO, softwareAppJsonLd } from '../lib/seo-config'
+import { PAGES, PROMO } from '../lib/seo-config'
 import { Panel, DashboardMock, ChatPanel, InvoicePanel, InspectionPanel, JobsPanel } from '../components/ProductPanels'
 
 export default function Home() {
@@ -19,7 +19,6 @@ export default function Home() {
         description={PAGES.home.description}
         keywords={PAGES.home.keywords}
         path={PAGES.home.path}
-        jsonLd={[softwareAppJsonLd()]}
       />
 
       {/* ───────────── Hero ───────────── */}

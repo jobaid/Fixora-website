@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { PAGES, canonical } from './src/lib/seo-config.js'
+import { PAGES, canonical, softwareAppJsonLd } from './src/lib/seo-config.js'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -24,11 +24,17 @@ function seoPages() {
         if (!page) throw new Error(`seo-pages: sitemap path ${path} has no entry in PAGES`)
         const url = canonical(path)
         const t = esc(page.title), d = esc(page.description)
-        const html = base
+        let html = base
           .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>\n    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />`)
           .replace(/(<meta name="description" content=")[^"]*/, `$1${d}`)
           .replace(/(<meta (?:property="og|name="twitter):title" content=")[^"]*/g, `$1${t}`)
           .replace(/(<meta (?:property="og|name="twitter):description" content=")[^"]*/g, `$1${d}`)
+        // Homepage also gets its SoftwareApplication schema in the raw HTML (Home.jsx no longer injects it).
+        if (path === '/') {
+          const ld = JSON.stringify(softwareAppJsonLd()) // our own config, no '<' in it
+          html = html.replace('</head>', `  <script type="application/ld+json">${ld}</script>
+  </head>`)
+        }
         const file = resolve(dist, path === '/' ? 'index.html' : `${path.slice(1)}.html`)
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(file, html)

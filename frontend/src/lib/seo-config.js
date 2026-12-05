@@ -44,7 +44,7 @@ export const PAGES = {
     path: '/',
     title: 'Fixora — Shop Management Software for Auto Repair Shops',
     description:
-      'Fixora is cloud-based shop management software built for independent auto repair shops. Run estimates, repair orders, digital vehicle inspections, customer approvals, online payments, and shop reporting from one dashboard. 30-day free trial, no charge until it ends.',
+      'Fixora is shop management software for independent auto repair shops: estimates, inspections, approvals & payments in one dashboard. 30-day free trial.',
     keywords:
       'shop management software, auto repair shop software, repair shop management system, cloud shop management, digital vehicle inspection, repair order software',
   },
@@ -264,8 +264,8 @@ export function softwareAppJsonLd() {
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: 'Auto Repair Shop Management',
     operatingSystem: 'Web, iOS, Android',
-    url: SITE.url,
-    description: SITE.description,
+    url: `${SITE.url}/`,
+    description: PAGES.home.description,
     offers: {
       '@type': 'Offer',
       price: String(SITE.startingPriceUSD),
