@@ -1,43 +1,45 @@
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
-import Features from './pages/Features'
-import Pricing from './pages/Pricing'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import FAQ from './pages/FAQ'
-import Terms from './pages/Terms'
-import Privacy from './pages/Privacy'
-import PaymentTerms from './pages/PaymentTerms'
-import ThankYou from './pages/ThankYou'
-import NotFound from './pages/NotFound'
-import ShopManagementSoftware from './pages/landing/ShopManagementSoftware'
-import SmallBusinessShopManagement from './pages/landing/SmallBusinessShopManagement'
-import AutoRepairShopSoftware from './pages/landing/AutoRepairShopSoftware'
-import BlogIndex from './pages/blog/BlogIndex'
-import BestShopManagementSoftware from './pages/blog/BestShopManagementSoftware'
-import HowToChooseShopManagement from './pages/blog/HowToChooseShopManagement'
-import BenefitsCloudShopManagement from './pages/blog/BenefitsCloudShopManagement'
-import SoftwareVsSpreadsheets from './pages/blog/SoftwareVsSpreadsheets'
-import ShopSoftwareCost from './pages/blog/ShopSoftwareCost'
-import DigitalVehicleInspections from './pages/blog/DigitalVehicleInspections'
-import { trackPageView } from './lib/analytics'
+
+// Home ships in the main bundle; every other page loads on demand.
+const Features = lazy(() => import('./pages/Features'))
+const Pricing = lazy(() => import('./pages/Pricing'))
+const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
+const FAQ = lazy(() => import('./pages/FAQ'))
+const Terms = lazy(() => import('./pages/Terms'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+const PaymentTerms = lazy(() => import('./pages/PaymentTerms'))
+const ThankYou = lazy(() => import('./pages/ThankYou'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const ShopManagementSoftware = lazy(() => import('./pages/landing/ShopManagementSoftware'))
+const SmallBusinessShopManagement = lazy(() => import('./pages/landing/SmallBusinessShopManagement'))
+const AutoRepairShopSoftware = lazy(() => import('./pages/landing/AutoRepairShopSoftware'))
+const BlogIndex = lazy(() => import('./pages/blog/BlogIndex'))
+const BestShopManagementSoftware = lazy(() => import('./pages/blog/BestShopManagementSoftware'))
+const HowToChooseShopManagement = lazy(() => import('./pages/blog/HowToChooseShopManagement'))
+const BenefitsCloudShopManagement = lazy(() => import('./pages/blog/BenefitsCloudShopManagement'))
+const SoftwareVsSpreadsheets = lazy(() => import('./pages/blog/SoftwareVsSpreadsheets'))
+const ShopSoftwareCost = lazy(() => import('./pages/blog/ShopSoftwareCost'))
+const DigitalVehicleInspections = lazy(() => import('./pages/blog/DigitalVehicleInspections'))
 
 export default function App() {
   const location = useLocation()
 
-  // Scroll to top and fire page_view on every client-side route change.
+  // Scroll to top on every client-side route change. page_view fires from
+  // SEO.jsx once the (lazy-loaded) page has set its title.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
-    trackPageView(location.pathname, document.title)
   }, [location.pathname])
 
   return (
     <div className="min-h-screen flex flex-col text-slate-800">
       <Navbar />
       <main className="flex-1">
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
         <Routes>
           <Route path="/" element={<Home />} />
 
@@ -70,6 +72,7 @@ export default function App() {
 
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
     </div>

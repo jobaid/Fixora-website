@@ -61,5 +61,11 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-  build: { outDir: 'dist' },
+  build: {
+    outDir: 'dist',
+    rollupOptions: {
+      // React and the router change rarely, so they get their own long-cached file.
+      output: { manualChunks: { vendor: ['react', 'react-dom', 'react-router-dom'] } },
+    },
+  },
 }))

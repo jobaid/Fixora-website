@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { SITE, canonical } from '../lib/seo-config'
+import { trackPageView } from '../lib/analytics'
 
 // Lightweight head manager — no external deps. Runs on every route change.
 // Updates <title>, meta description, keywords, canonical, Open Graph, Twitter,
@@ -48,6 +49,12 @@ export default function SEO({
     // get overwritten by the next SEO component — no cleanup needed.
     return () => clearJsonLd()
   }, [title, description, keywords, path, noindex, ogImage, ogType, JSON.stringify(jsonLd)])
+
+  // One page_view per page, sent after the title above is set.
+  const url = typeof window !== 'undefined' ? window.location.pathname : path
+  useEffect(() => {
+    trackPageView(url, document.title)
+  }, [url])
 
   return null
 }
