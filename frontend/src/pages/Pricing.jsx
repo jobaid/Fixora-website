@@ -60,7 +60,7 @@ function highlights(plans, i) {
 }
 
 const faqs = [
-  { q: 'When will my card be charged?', a: 'Your card is charged once the free trial ends. Cancel any time before then from Settings → Billing and you won’t be charged.' },
+  { q: 'When will my card be charged?', a: 'Your plan is charged once the 30-day free trial ends. At signup we make a one-time $0.30 card check, which is refunded automatically within 5 days. Cancel any time before the trial ends from Settings → Billing and you won’t be charged for the plan.' },
   { q: 'Can I switch plans later?', a: 'Yes. You can upgrade or downgrade from Settings → Billing.' },
   { q: 'What payment methods do you accept?', a: 'Major credit and debit cards, processed securely by Stripe.' },
   { q: 'Are there long-term contracts?', a: 'No. Plans are month-to-month, or annual if you prefer to pay yearly and save.' },

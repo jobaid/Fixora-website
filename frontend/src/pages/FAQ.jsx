@@ -9,7 +9,7 @@ const sections = [
     id: 'trial-billing',
     title: 'Trial & billing',
     faqs: [
-      { q: 'Is there a free trial?', a: 'Yes, 30 days on every plan. No charge until the trial ends, cancel from Settings → Add-ons.' },
+      { q: 'Is there a free trial?', a: 'Yes, 30 days on every plan. Your card is charged only after the trial ends, and you can cancel before then from Settings → Billing.' },
       { q: 'How does billing work?', a: 'Monthly or annual, through Stripe. Annual plans save about 20%. Invoices and card updates live in your account.' },
       { q: 'Can I cancel any time?', a: 'Yes. Cancellation takes effect at the end of your current paid period, you keep access until then.' },
     ],
