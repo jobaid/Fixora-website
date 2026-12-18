@@ -31,7 +31,7 @@ export default function SmallBusinessShopManagement() {
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-10">
         <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-700 border border-brand-100">Small business shop management software</span>
-        <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Shop management software for small-business auto repair shops</h1>
+        <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Small business shop management software without enterprise fees</h1>
         <p className="mt-5 text-lg text-slate-600 max-w-3xl">
           Independent and small-business auto repair shops don’t need enterprise software to run well. Fixora gives you a modern cloud-based shop management system at a price a one- to five-bay shop can afford. Plans start at ${SITE.startingPriceUSD}/month and include a {SITE.trialDays}-day free trial.
         </p>

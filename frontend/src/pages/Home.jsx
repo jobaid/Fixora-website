@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
-import { PAGES, PROMO } from '../lib/seo-config'
+import { PAGES, PROMO, faqPageJsonLd } from '../lib/seo-config'
 import { Panel, DashboardMock, ChatPanel, InvoicePanel, InspectionPanel, JobsPanel } from '../components/ProductPanels'
 
 export default function Home() {
@@ -19,6 +19,7 @@ export default function Home() {
         description={PAGES.home.description}
         keywords={PAGES.home.keywords}
         path={PAGES.home.path}
+        jsonLd={faqPageJsonLd(faqs)}
       />
 
       {/* ───────────── Hero ───────────── */}
@@ -38,7 +39,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 lg:pt-24">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="font-display font-extrabold text-slate-900 text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] [text-wrap:balance]">
-              Auto repair shop management software for a <span className="whitespace-nowrap">better-run</span> shop
+              Cloud-based auto repair shop management software
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
               Fixora is auto repair shop management software that helps you manage your

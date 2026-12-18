@@ -29,8 +29,8 @@ function seoPages() {
           .replace(/(<meta name="description" content=")[^"]*/, `$1${d}`)
           .replace(/(<meta (?:property="og|name="twitter):title" content=")[^"]*/g, `$1${t}`)
           .replace(/(<meta (?:property="og|name="twitter):description" content=")[^"]*/g, `$1${d}`)
-        // Homepage also gets its SoftwareApplication schema in the raw HTML (Home.jsx no longer injects it).
-        if (path === '/') {
+        // Homepage and Pricing also get the SoftwareApplication schema in the raw HTML.
+        if (path === '/' || path === '/pricing') {
           const ld = JSON.stringify(softwareAppJsonLd()) // our own config, no '<' in it
           html = html.replace('</head>', `  <script type="application/ld+json">${ld}</script>
   </head>`)

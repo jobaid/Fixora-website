@@ -92,7 +92,7 @@ export default function Features() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-14">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="font-display font-extrabold text-slate-900 text-4xl sm:text-5xl lg:text-6xl leading-[1.04] [text-wrap:balance]">
-              Every tool your auto repair shop needs, in one system
+              Auto repair software features that speed up bay turnover
             </h1>
             <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
               Twelve connected tools that cover the whole repair, from the first call to the paid

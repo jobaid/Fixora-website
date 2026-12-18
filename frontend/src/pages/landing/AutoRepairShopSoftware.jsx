@@ -31,7 +31,7 @@ export default function AutoRepairShopSoftware() {
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-10">
         <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-700 border border-brand-100">Auto repair shop software</span>
-        <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Auto repair shop software: estimates, repair orders, inspections, payments</h1>
+        <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Auto repair shop software built for independent garages</h1>
         <p className="mt-5 text-lg text-slate-600 max-w-3xl">
           Fixora is auto repair shop software built around the actual workflow of an independent shop — from the first phone call through the paid invoice. Estimates convert to repair orders. Digital inspections become customer approvals. Approvals roll onto the invoice. Nothing is retyped and nothing is lost between apps.
         </p>

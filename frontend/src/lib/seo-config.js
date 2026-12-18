@@ -42,25 +42,25 @@ export const LOGIN_URL = SIGNIN_URL
 export const PAGES = {
   home: {
     path: '/',
-    title: 'Fixora — Shop Management Software for Auto Repair Shops',
+    title: 'Auto Repair Shop Management Software | Fixora',
     description:
-      'Fixora is shop management software for independent auto repair shops: estimates, inspections, approvals & payments in one dashboard. 30-day free trial.',
+      'Cloud-based auto repair shop management software for estimates, inspections, approvals and payments. Plans from $150/month. Start a 30-day free trial.',
     keywords:
       'shop management software, auto repair shop software, repair shop management system, cloud shop management, digital vehicle inspection, repair order software',
   },
   features: {
     path: '/features',
-    title: 'Features — Fixora Shop Management Software',
+    title: 'Features: Inspections, Estimates & Payments | Fixora',
     description:
-      'Every feature your auto repair shop needs: estimates, repair orders, digital vehicle inspections, technician mobile submit, customer approvals, online payments, reports, and secure tenant isolation. 30-day free trial.',
+      'Explore Fixora features: digital vehicle inspections, estimates and repair orders, online customer approvals, online payments, and real-time shop reporting.',
     keywords:
       'auto repair shop features, DVI software, digital vehicle inspection, repair order management, technician mobile app',
   },
   pricing: {
     path: '/pricing',
-    title: 'Pricing — Fixora Shop Management Software',
+    title: 'Pricing: Plans from $150/Month | Fixora',
     description:
-      'Straightforward pricing for Fixora shop management software. Monthly or annual billing on every plan with a 30-day free trial. Cancel any time. No charge until your trial ends.',
+      'Auto repair shop software pricing: plans from $150/month with unlimited users, monthly or annual billing, and a 30-day free trial. Cancel anytime.',
     keywords:
       'shop management software pricing, auto repair software cost, fixora pricing, repair shop software cost',
   },
@@ -114,25 +114,25 @@ export const PAGES = {
   // SEO landing pages
   shopMgmt: {
     path: '/shop-management-software',
-    title: 'Shop Management Software to Replace Paper and Spreadsheets — Fixora',
+    title: 'Shop Management Software to Replace Paper | Fixora',
     description:
-      'Still running your repair shop on paper tickets and spreadsheets? Fixora shop management software puts estimates, repair orders, inspections, approvals, and payments in one record. 30-day free trial.',
+      'Still on paper tickets and spreadsheets? Fixora shop management software keeps estimates, repair orders, inspections and payments in one record.',
     keywords:
       'shop management software, replace shop spreadsheets, paperless repair shop, repair order software, shop management system',
   },
   smallBiz: {
     path: '/small-business-shop-management-software',
-    title: 'Shop Management Software for Small Business Auto Repair Shops',
+    title: 'Small Business Auto Repair Shop Software | Fixora',
     description:
-      'Affordable shop management software for small-business auto repair shops. Run every customer, vehicle, estimate, repair order, and invoice from one simple dashboard. 30-day free trial.',
+      'Affordable shop management software for small auto repair shops. Plans from $150/month, unlimited users, no long-term contracts, 30-day free trial.',
     keywords:
       'small business shop management software, independent repair shop software, shop management for small business',
   },
   autoRepair: {
     path: '/auto-repair-shop-software',
-    title: 'Auto Repair Shop Software — Estimates, ROs, Inspections',
+    title: 'Auto Repair Shop Software for Independent Garages | Fixora',
     description:
-      'Fixora is auto repair shop software that handles estimates, repair orders, digital vehicle inspections, customer approvals, and online payments. Built for independent shops that want to replace paper and disjointed tools.',
+      'Replace paper tickets and scattered tools with cloud auto repair shop software. Send digital estimates, get approvals online, and get paid faster.',
     keywords:
       'auto repair shop software, DVI, repair order management, mechanic shop software, automotive shop management',
   },
@@ -266,10 +266,24 @@ export function softwareAppJsonLd() {
     operatingSystem: 'Web, iOS, Android',
     url: `${SITE.url}/`,
     description: PAGES.home.description,
+    featureList: [
+      'Estimates and repair order management',
+      'Digital vehicle inspections (DVI)',
+      'Online customer approvals',
+      'Online payments and invoicing',
+      'Real-time shop performance reporting',
+      'Unlimited users',
+    ],
     offers: {
       '@type': 'Offer',
       price: String(SITE.startingPriceUSD),
       priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(SITE.startingPriceUSD),
+        priceCurrency: 'USD',
+        unitText: 'MONTH',
+      },
       availability: 'https://schema.org/InStock',
       url: `${SITE.url}/pricing`,
     },

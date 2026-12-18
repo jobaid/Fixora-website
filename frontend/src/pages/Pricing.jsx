@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Check, Minus, Loader2, ChevronDown, CalendarCheck, CreditCard, Settings, ShieldCheck } from 'lucide-react'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
-import { PAGES, breadcrumbJsonLd } from '../lib/seo-config'
+import { PAGES, breadcrumbJsonLd, faqPageJsonLd } from '../lib/seo-config'
 
 // Plain-English names for the feature keys stored on each plan in SaaS Admin → Plans.
 // Unknown keys (added later in Admin) still show up, title-cased, under "Other".
@@ -94,10 +94,13 @@ export default function Pricing() {
         description={PAGES.pricing.description}
         keywords={PAGES.pricing.keywords}
         path={PAGES.pricing.path}
-        jsonLd={breadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Pricing', path: '/pricing' },
-        ])}
+        jsonLd={[
+          faqPageJsonLd(faqs),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Pricing', path: '/pricing' },
+          ]),
+        ]}
       />
 
       {/* ───────────── Hero + plans ───────────── */}
