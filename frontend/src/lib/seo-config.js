@@ -14,6 +14,8 @@ export const SITE = {
   },
   trialDays: 30,
   startingPriceUSD: 150,
+  // Affiliate program terms. Commission is a default; it can be changed per partner in SaaS Admin.
+  affiliate: { commissionUSD: 100, cookieDays: 60, holdDays: 30 },
   twitter: '@fixoraerp',
   ogImage: '/fixora-logo.png',
   locale: 'en_US',
@@ -103,6 +105,20 @@ export const PAGES = {
     title: 'Payment Terms — Fixora',
     description: 'Payment terms for Fixora subscriptions, billing cycles, and refunds.',
     keywords: 'fixora payment terms, saas billing terms',
+  },
+  affiliates: {
+    path: '/affiliates',
+    title: 'Affiliate Program: Earn $100 per Shop You Refer | Fixora',
+    description:
+      'Join the Fixora affiliate program. Refer auto repair shops to Fixora and earn $100 for every shop that becomes a paying customer. 60-day tracking, free to join.',
+    keywords: 'fixora affiliate program, auto repair software affiliate, shop management software referral program, automotive affiliate program',
+  },
+  affiliateDashboard: {
+    path: '/affiliates/dashboard',
+    title: 'Affiliate Dashboard | Fixora',
+    description: 'Sign in to see your Fixora affiliate clicks, referred shops, and commissions.',
+    keywords: '',
+    noindex: true,
   },
   thankYou: {
     path: '/thank-you',
@@ -205,6 +221,7 @@ export const SITEMAP_ROUTES = [
   { page: PAGES.faq, priority: 0.6, changefreq: 'monthly' },
   { page: PAGES.about, priority: 0.5, changefreq: 'yearly' },
   { page: PAGES.contact, priority: 0.5, changefreq: 'yearly' },
+  { page: PAGES.affiliates, priority: 0.5, changefreq: 'monthly' },
   { page: PAGES.blogIndex, priority: 0.6, changefreq: 'weekly' },
   { page: PAGES.blogBest, priority: 0.6, changefreq: 'monthly' },
   { page: PAGES.blogChoose, priority: 0.6, changefreq: 'monthly' },

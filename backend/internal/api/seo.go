@@ -38,6 +38,7 @@ var sitemapRoutes = []sitemapEntry{
 	{"/faq", "monthly", "0.6"},
 	{"/about", "yearly", "0.5"},
 	{"/contact", "yearly", "0.5"},
+	{"/affiliates", "monthly", "0.5"},
 	{"/blog", "weekly", "0.6"},
 	{"/blog/best-shop-management-software-for-small-business", "monthly", "0.6"},
 	{"/blog/how-to-choose-shop-management-software", "monthly", "0.6"},

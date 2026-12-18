@@ -12,7 +12,7 @@ const columns = [
       ['/shop-management-software', 'Shop management software'],
     ],
   },
-  { title: 'Company', links: [['/about', 'About'], ['/contact', 'Contact']] },
+  { title: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/affiliates', 'Affiliate program']] },
   { title: 'Legal', links: [['/terms', 'Terms of Service'], ['/privacy', 'Privacy Policy'], ['/payment-terms', 'Payment Terms']] },
 ]
 

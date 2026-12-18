@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -15,6 +15,8 @@ const Privacy = lazy(() => import('./pages/Privacy'))
 const PaymentTerms = lazy(() => import('./pages/PaymentTerms'))
 const ThankYou = lazy(() => import('./pages/ThankYou'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Affiliates = lazy(() => import('./pages/Affiliates'))
+const AffiliateDashboard = lazy(() => import('./pages/AffiliateDashboard'))
 const ShopManagementSoftware = lazy(() => import('./pages/landing/ShopManagementSoftware'))
 const SmallBusinessShopManagement = lazy(() => import('./pages/landing/SmallBusinessShopManagement'))
 const AutoRepairShopSoftware = lazy(() => import('./pages/landing/AutoRepairShopSoftware'))
@@ -25,6 +27,14 @@ const BenefitsCloudShopManagement = lazy(() => import('./pages/blog/BenefitsClou
 const SoftwareVsSpreadsheets = lazy(() => import('./pages/blog/SoftwareVsSpreadsheets'))
 const ShopSoftwareCost = lazy(() => import('./pages/blog/ShopSoftwareCost'))
 const DigitalVehicleInspections = lazy(() => import('./pages/blog/DigitalVehicleInspections'))
+
+function AffiliateRedirect() {
+  const { id } = useParams()
+  useEffect(() => {
+    window.location.replace(`/api/public/r/${encodeURIComponent(id)}${window.location.search}`)
+  }, [id])
+  return <div className="min-h-screen" />
+}
 
 export default function App() {
   const location = useLocation()
@@ -57,6 +67,10 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/payment-terms" element={<PaymentTerms />} />
           <Route path="/thank-you" element={<ThankYou />} />
+          <Route path="/affiliates" element={<Affiliates />} />
+          <Route path="/affiliates/dashboard" element={<AffiliateDashboard />} />
+          {/* Affiliate links. nginx can send /r/ straight to the API; this covers it when it doesn't. */}
+          <Route path="/r/:id" element={<AffiliateRedirect />} />
 
           <Route path="/shop-management-software" element={<ShopManagementSoftware />} />
           <Route path="/small-business-shop-management-software" element={<SmallBusinessShopManagement />} />
