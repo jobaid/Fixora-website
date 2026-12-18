@@ -206,6 +206,7 @@ function ApplyForm() {
   const [agree, setAgree] = useState(false)
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState('')
+  const [sender, setSender] = useState('')
   const [err, setErr] = useState('')
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
@@ -215,6 +216,7 @@ function ApplyForm() {
     try {
       const r = await api('/public/affiliates/apply', { method: 'POST', body: form })
       trackEvent('affiliate_apply', { payout_method: form.payoutMethod })
+      setSender(r.sender || SITE.emails.general)
       setSent(r.message || 'Thanks for applying!')
     } catch (e) { setErr(e.message) }
     finally { setBusy(false) }
@@ -227,6 +229,11 @@ function ApplyForm() {
         <div>
           <div className="font-display font-bold text-xl text-emerald-900">Application sent</div>
           <div className="mt-1 text-emerald-800">{sent}</div>
+          <div className="mt-5 p-4 rounded-xl bg-white border border-amber-200 text-sm text-slate-700 leading-relaxed">
+            <div className="font-semibold text-slate-900">Don’t see our email?</div>
+            Check your spam or junk folder and mark it “Not spam”. Then add <strong className="text-slate-900 break-all">{sender}</strong> to
+            your contacts or safe senders list, so your approval email and sign-in links reach your inbox.
+          </div>
         </div>
       </div>
     )
