@@ -163,6 +163,7 @@ function Dashboard({ me, onLogout }) {
       <ul className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
         {links.map(([label, url]) => <LinkRow key={label} label={label} url={url} />)}
       </ul>
+      <LinkBuilder base={me.links.home} />
 
       <h2 className="mt-14 font-display font-bold text-2xl text-slate-900">Commissions</h2>
       {me.commissions.length === 0 ? (
@@ -196,6 +197,32 @@ function Dashboard({ me, onLogout }) {
       <p className="mt-14 text-sm text-slate-600">
         Questions about a referral or payout? Email <a href={`mailto:${SITE.emails.general}`} className="font-semibold text-brand-700 hover:text-brand-800">{SITE.emails.general}</a>.
       </p>
+    </div>
+  )
+}
+
+// Turns any www.fixoraerp.com page (a blog post, a feature page) into the
+// partner's tracking link. The server re-checks that it stays on our site.
+function LinkBuilder({ base }) {
+  const [page, setPage] = useState('')
+  let url = '', bad = false
+  if (page.trim()) {
+    try {
+      const u = new URL(page.trim(), SITE.url)
+      if (!/^(www\.)?fixoraerp\.com$/i.test(u.hostname)) bad = true
+      else url = u.pathname === '/' && !u.search ? base : `${base}?dest=${encodeURIComponent(u.pathname + u.search)}`
+    } catch { bad = true }
+  }
+  return (
+    <div className="mt-6 bg-[#f6f7f9] border border-slate-200 rounded-2xl p-5">
+      <label className="block">
+        <span className="font-semibold text-slate-900">Make a link to any page</span>
+        <span className="block mt-1 text-sm text-slate-600">Paste the address of any page on www.fixoraerp.com, such as a blog post.</span>
+        <input value={page} onChange={(e) => setPage(e.target.value)} placeholder="https://www.fixoraerp.com/blog/…"
+          className="mt-3 block w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none" />
+      </label>
+      {bad && <p className="mt-3 text-sm text-red-700" role="alert">Use an address on www.fixoraerp.com.</p>}
+      {url && <ul className="mt-3"><LinkRow label="Your link" url={url} /></ul>}
     </div>
   )
 }
