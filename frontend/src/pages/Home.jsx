@@ -37,10 +37,10 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 lg:pt-24">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-display font-extrabold text-slate-900 text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] [text-wrap:balance] animate-fade-up">
+            <h1 className="font-display font-extrabold text-slate-900 text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] [text-wrap:balance]">
               Auto repair shop management software for a <span className="whitespace-nowrap">better-run</span> shop
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto animate-fade-up [animation-delay:120ms]">
+            <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
               Fixora is auto repair shop management software that helps you manage your
               automotive repair business with a smarter, more connected platform. Simplify daily
               operations, improve customer communication, and keep your shop organized.

@@ -127,8 +127,17 @@
     <script type="module" src="/src/main.jsx"></script>
 
     <!-- Google Tag Manager (GTM-5NPTLM7L) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5NPTLM7L"></script>
+    <!-- Loaded after the page has finished loading so it doesn't compete with the page itself. -->
     <script>
+      window.addEventListener('load', function () {
+        var go = function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5NPTLM7L';
+          document.head.appendChild(s);
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 1);
+      });
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());

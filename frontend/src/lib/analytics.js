@@ -1,3 +1,5 @@
+import { onCLS, onINP, onLCP, onFCP, onTTFB } from 'web-vitals'
+
 // GA4 / GTM event wrapper.
 //
 // The tag snippets in index.html pull measurement IDs from meta tags so this
@@ -47,4 +49,18 @@ export const track = {
 // useEffect that depends on location.pathname.
 export function trackPageView(path, title) {
   trackEvent('page_view', { page_path: path, page_title: title })
+}
+
+// Core Web Vitals from real visitors, sent as a `web_vitals` event to GTM/GA4.
+// Google's own field data (CrUX) needs a lot of traffic before tools like
+// Screpy or PageSpeed can show it; this measures every visit from day one.
+export function reportWebVitals() {
+  const send = ({ name, value, rating, id }) => trackEvent('web_vitals', {
+    metric_name: name,
+    metric_value: Math.round(name === 'CLS' ? value * 1000 : value),
+    metric_rating: rating,
+    metric_id: id,
+    page_path: window.location.pathname,
+  })
+  onLCP(send); onINP(send); onCLS(send); onFCP(send); onTTFB(send)
 }

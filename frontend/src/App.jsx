@@ -39,7 +39,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col text-slate-800">
       <Navbar />
       <main className="flex-1">
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
+        <Suspense fallback={<div className="min-h-screen" />}>
         <Routes>
           <Route path="/" element={<Home />} />
 

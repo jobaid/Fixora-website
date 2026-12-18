@@ -138,7 +138,7 @@ export default function Pricing() {
           </div>
 
           {loading && (
-            <div className="mt-20 flex justify-center text-slate-500" role="status">
+            <div className="mt-20 min-h-screen flex justify-center items-start text-slate-500" role="status">
               <Loader2 className="animate-spin mr-2" size={18} aria-hidden="true" /> Loading plans…
             </div>
           )}
